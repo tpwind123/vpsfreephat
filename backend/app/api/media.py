@@ -77,5 +77,5 @@ async def upload_audio(file: UploadFile = File(...)):
 @router.post("/uploads/logo")
 async def upload_logo(file: UploadFile = File(...)):
     data = await read_upload(file, get_config().max_image_mb)
-    saved = storage.save_image_bytes(data, "logos")
+    saved = storage.save_image_bytes(data, "logos", min_side=32)
     return {"path": saved.rel_path, "url": f"/api/files/{saved.rel_path}", "width": saved.width, "height": saved.height}

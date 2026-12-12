@@ -157,7 +157,7 @@ def execute_job(job_id: int, ctx: JobContext | None = None) -> None:
         job.finished_at = _now()
         if status == "completed":
             job.progress = 100.0
-            job.message = job.message or "Hoàn thành"
+            job.message = "Hoàn thành"
         db.add(UsageLog(event=f"job.{status}", details={"type": job_type, "job_id": job_id,
                                                          "seconds": round(time.monotonic() - t0, 2)}))
     log.info("Job %s (%s) -> %s %s", job_id, job_type, status, error)

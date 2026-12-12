@@ -58,7 +58,7 @@ def new_path(subdir: str, ext: str) -> Path:
     return d / f"{uuid.uuid4().hex}{ext}"
 
 
-def save_image_bytes(data: bytes, subdir: str) -> SavedImage:
+def save_image_bytes(data: bytes, subdir: str, min_side: int = 128) -> SavedImage:
     """Validate an uploaded image and store it as PNG/JPEG.
 
     - verifies it is a real JPEG/PNG/WEBP (not just by extension)
@@ -82,8 +82,8 @@ def save_image_bytes(data: bytes, subdir: str) -> SavedImage:
     if fmt not in ALLOWED_IMAGE_FORMATS:
         raise StorageError(f"Định dạng {fmt} không được hỗ trợ (chấp nhận JPG, PNG, WEBP)")
     img = ImageOps.exif_transpose(img)
-    if img.width < 128 or img.height < 128:
-        raise StorageError("Ảnh quá nhỏ (tối thiểu 128x128 pixel)")
+    if img.width < min_side or img.height < min_side:
+        raise StorageError(f"Ảnh quá nhỏ (tối thiểu {min_side}x{min_side} pixel)")
     has_alpha = img.mode in ("RGBA", "LA") or (img.mode == "P" and "transparency" in img.info)
     if has_alpha:
         img = img.convert("RGBA")
