@@ -66,13 +66,20 @@ class FFmpegPaths:
 
 def _candidates(custom: str) -> list[str]:
     cands = []
-    if custom:
-        cands.append(custom)
     exe = "ffmpeg.exe" if IS_WINDOWS else "ffmpeg"
+    if custom:
+        c = Path(custom).expanduser()
+        if c.is_dir():  # user picked the folder instead of ffmpeg.exe
+            cands += [str(c / exe), str(c / "bin" / exe)]
+        else:
+            cands.append(str(c))
     cands.append(str(PROJECT_ROOT / "tools" / "ffmpeg" / "bin" / exe))
     found = shutil.which("ffmpeg")
     if found:
         cands.append(found)
+    if IS_WINDOWS and os.environ.get("LOCALAPPDATA"):
+        # winget (Gyan.FFmpeg) puts links here; PATH only updates for new terminals
+        cands.append(str(Path(os.environ["LOCALAPPDATA"]) / "Microsoft" / "WinGet" / "Links" / exe))
     return cands
 
 

@@ -48,7 +48,7 @@ export default function GuidePage() {
           <ol>
             <li><b>Python 3.12</b>: tải tại <code>python.org/downloads</code> → chạy file cài → <b>tích ô “Add python.exe to PATH”</b> → Install Now.</li>
             <li><b>Node.js LTS</b> (bản 22 hoặc mới hơn): tải tại <code>nodejs.org</code> → cài mặc định (Next → Next → Install).</li>
-            <li><b>FFmpeg</b>: <code>setup.bat</code> sẽ tự cài bằng <code>winget</code> nếu máy có. Nếu không, tải bản “release essentials” tại <code>gyan.dev/ffmpeg/builds</code>, giải nén và chép thư mục <code>bin</code> vào <code>tools\ffmpeg\bin</code> trong thư mục ứng dụng.</li>
+            <li><b>FFmpeg</b>: <code>setup.bat</code> sẽ hỏi bạn có muốn cài bằng <code>winget</code> không (nếu máy có winget). Nếu không, tải bản “release essentials” tại <code>gyan.dev/ffmpeg/builds</code>, giải nén và chép thư mục <code>bin</code> vào <code>tools\ffmpeg\bin</code> trong thư mục ứng dụng.</li>
           </ol>
         </Step>
         <Step n={2} title="Cài ứng dụng">

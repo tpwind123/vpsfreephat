@@ -64,6 +64,10 @@ def test_upload_validation(client, image_bytes):
     wrong_role = client.post(f"/api/talents/{t['id']}/images", data={"role": "selfie"},
                              files={"file": ("x.jpg", image_bytes(), "image/jpeg")})
     assert wrong_role.status_code == 400
+    # logos are often small: 64x64 is accepted for logos (but not for reference photos)
+    logo = client.post("/api/uploads/logo", files={"file": ("l.png", image_bytes(64, 64, fmt="PNG"), "image/png")})
+    assert logo.status_code == 200, logo.text
+    assert logo.json()["path"].startswith("logos/")
 
 
 def test_file_path_traversal_blocked(client):

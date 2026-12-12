@@ -93,10 +93,39 @@ app = create_app()
 
 
 def main() -> None:
+    """Entry point for START.bat: runs the server and writes .app.pid so stop.bat can stop it."""
+    import os
+    import socket
+
     import uvicorn
 
+    from app.config import PROJECT_ROOT
+
     cfg = get_config()
-    uvicorn.run("app.main:app", host=cfg.host, port=cfg.port, log_level=cfg.log_level.lower())
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        if s.connect_ex((cfg.host, cfg.port)) == 0:
+            print(f"Cổng {cfg.port} đang được dùng – có thể ứng dụng đã chạy rồi. "
+                  f"Mở http://{cfg.host}:{cfg.port} hoặc chạy stop.bat trước.")
+            raise SystemExit(1)
+    pid_file = PROJECT_ROOT / ".app.pid"
+    pid_file.write_text(str(os.getpid()), encoding="ascii")
+
+    # uvicorn re-raises SIGTERM after a graceful shutdown; turn it into SystemExit
+    # so the "finally" below still removes the pid file.
+    import signal
+
+    def _exit(signum, frame):  # noqa: ARG001
+        raise SystemExit(0)
+
+    signal.signal(signal.SIGTERM, _exit)
+    try:
+        uvicorn.run("app.main:app", host=cfg.host, port=cfg.port, log_level=cfg.log_level.lower())
+    finally:
+        try:
+            if pid_file.read_text(encoding="ascii").strip() == str(os.getpid()):
+                pid_file.unlink()
+        except OSError:
+            pass
 
 
 if __name__ == "__main__":

@@ -171,3 +171,35 @@ def test_builtin_workflows_valid():
         wf = workflows.validate_api_workflow(d["workflow"])
         workflows.validate_bindings(wf, d["task"], d["bindings"])
         assert workflows.output_nodes(wf, d["outputs"])
+
+
+def test_ffmpeg_candidates_accepts_folder(tmp_path):
+    exe = "ffmpeg.exe" if ff.IS_WINDOWS else "ffmpeg"
+    cands = ff._candidates(str(tmp_path))
+    assert str(tmp_path / exe) in cands and str(tmp_path / "bin" / exe) in cands
+
+
+def test_check_hardware_cli(capsys):
+    from app.cli import check_hardware
+
+    assert check_hardware.main([]) == 0
+    out = capsys.readouterr().out
+    assert "ĐÁNH GIÁ" in out and "FASHN VTON v1.5" in out
+    assert "Không có model nào được tải tự động" in out
+
+
+def test_install_fashn_cli_dry_run(monkeypatch, capsys):
+    from app.cli import install_fashn_vton as inst
+
+    assert inst.torch_index("12.8").endswith("cu128")
+    assert inst.torch_index("12.4").endswith("cu126")
+    assert inst.torch_index(None).endswith("cu126")
+    monkeypatch.setattr(hardware, "nvidia_gpus", lambda: {"available": False, "reason": "test"})
+    assert inst.main(["--dry-run"]) == 2  # refuses without a GPU
+    gpu = {"available": True, "cuda_driver_version": "12.8",
+           "gpus": [{"name": "Test GPU", "vram_total_gb": 12.0}]}
+    monkeypatch.setattr(hardware, "nvidia_gpus", lambda: gpu)
+    assert inst.main(["--dry-run"]) == 0
+    out = capsys.readouterr().out
+    assert "NVIDIA Source Code License" in out and "Không cài gì" in out
+    assert not (inst.ENGINE_DIR / "venv").exists()

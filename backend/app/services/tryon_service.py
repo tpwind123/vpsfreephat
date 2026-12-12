@@ -91,8 +91,11 @@ def _run_runner(python: Path, args: list[str], env_dir: Path, ctx: JobContext | 
     env = dict(os.environ)
     env["HF_HOME"] = str(env_dir / "hf_cache")  # keep the human-parser download inside the engine folder
     env["PYTHONIOENCODING"] = "utf-8"
-    proc = subprocess.Popen([str(python), str(RUNNER), *args], stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+    # stderr is merged into stdout: tqdm progress bars write a lot to stderr and an
+    # undrained stderr pipe would block the runner once its buffer is full.
+    proc = subprocess.Popen([str(python), str(RUNNER), *args], stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                             text=True, encoding="utf-8", errors="replace", env=env, creationflags=_NO_WINDOW)
+    tail: list[str] = []  # last non-JSON lines, shown if the runner dies
     if ctx is not None:
         ctx.on_cancel(proc.kill)
     result: dict[str, Any] | None = None
@@ -102,6 +105,9 @@ def _run_runner(python: Path, args: list[str], env_dir: Path, ctx: JobContext | 
     for line in proc.stdout:
         line = line.strip()
         if not line.startswith("{"):
+            if line:
+                tail.append(line)
+                del tail[:-20]
             continue
         try:
             msg = json.loads(line)
@@ -121,7 +127,7 @@ def _run_runner(python: Path, args: list[str], env_dir: Path, ctx: JobContext | 
             proc.kill()
             raise UserFacingError("FASHN VTON chạy quá lâu, đã dừng")
     proc.wait()
-    stderr = proc.stderr.read() if proc.stderr else ""
+    stderr = "\n".join(tail)
     if ctx is not None and ctx.is_cancelled():
         raise JobCancelled()
     if error:
