@@ -1,0 +1,32 @@
+{
+  "key": "wan22_ti2v_5b_i2v",
+  "name": "Wan 2.2 TI2V 5B – Image to Video",
+  "task": "image_to_video",
+  "description": "Dựng lại từ template chính thức 'video_wan2_2_5B_ti2v' của ComfyUI (cùng model, sampler uni_pc 20 bước, cfg 5, shift 8). Khác biệt: lưu từng khung hình bằng SaveImage để ứng dụng tự ghép MP4 bằng FFmpeg (ổn định giữa các phiên bản ComfyUI). Kết quả mặc định 24 fps.",
+  "required_models": ["wan2.2-ti2v-5b"],
+  "fps": 24,
+  "bindings": {
+    "start_image": {"node": "56", "field": "image", "type": "image", "label": "Ảnh Master Reference Frame"},
+    "prompt": {"node": "6", "field": "text", "type": "text", "label": "Mô tả chuyển động"},
+    "negative_prompt": {"node": "7", "field": "text", "type": "text", "label": "Mô tả cần tránh"},
+    "seed": {"node": "3", "field": "seed", "type": "int", "label": "Seed"},
+    "steps": {"node": "3", "field": "steps", "type": "int", "label": "Số bước"},
+    "width": {"node": "55", "field": "width", "type": "int", "label": "Chiều rộng (bội số 32)"},
+    "height": {"node": "55", "field": "height", "type": "int", "label": "Chiều cao (bội số 32)"},
+    "length": {"node": "55", "field": "length", "type": "int", "label": "Số khung hình (4n+1)"}
+  },
+  "outputs": {"frames": {"node": "60"}},
+  "workflow": {
+    "37": {"class_type": "UNETLoader", "inputs": {"unet_name": "wan2.2_ti2v_5B_fp16.safetensors", "weight_dtype": "default"}},
+    "38": {"class_type": "CLIPLoader", "inputs": {"clip_name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors", "type": "wan", "device": "default"}},
+    "39": {"class_type": "VAELoader", "inputs": {"vae_name": "wan2.2_vae.safetensors"}},
+    "48": {"class_type": "ModelSamplingSD3", "inputs": {"model": ["37", 0], "shift": 8.0}},
+    "6": {"class_type": "CLIPTextEncode", "inputs": {"text": "", "clip": ["38", 0]}},
+    "7": {"class_type": "CLIPTextEncode", "inputs": {"text": "", "clip": ["38", 0]}},
+    "56": {"class_type": "LoadImage", "inputs": {"image": "example.png"}},
+    "55": {"class_type": "Wan22ImageToVideoLatent", "inputs": {"vae": ["39", 0], "width": 704, "height": 1280, "length": 121, "batch_size": 1, "start_image": ["56", 0]}},
+    "3": {"class_type": "KSampler", "inputs": {"model": ["48", 0], "seed": 0, "steps": 20, "cfg": 5.0, "sampler_name": "uni_pc", "scheduler": "simple", "positive": ["6", 0], "negative": ["7", 0], "latent_image": ["55", 0], "denoise": 1.0}},
+    "8": {"class_type": "VAEDecode", "inputs": {"samples": ["3", 0], "vae": ["39", 0]}},
+    "60": {"class_type": "SaveImage", "inputs": {"images": ["8", 0], "filename_prefix": "aavs/wan22_frames"}}
+  }
+}

@@ -1,0 +1,3 @@
+"""AI Affiliate Video Studio Pro - backend package."""
+
+__version__ = "0.1.0"

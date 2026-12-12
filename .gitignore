@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# User data (images, videos, database) - never commit
+data/
+engines/fashn_vton/
+tools/ffmpeg/
+
+# Frontend
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/next-env.d.ts
+frontend/tsconfig.tsbuildinfo
+
+# Local config
+.env
+*.log
+.app.pid

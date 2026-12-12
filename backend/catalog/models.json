@@ -1,0 +1,373 @@
+{
+  "_comment": "Danh mục model AI. Thông tin giấy phép được kiểm tra thủ công ngày 2026-12-12 từ nguồn chính thức (xem 'sources'). Giấy phép có thể thay đổi: luôn đọc lại trước khi dùng cho mục đích thương mại. Dung lượng/VRAM là số công bố bởi tác giả hoặc tài liệu ComfyUI, không phải đo trên máy bạn.",
+  "catalog_version": "2026-12-12",
+  "models": [
+    {
+      "key": "fashn-vton-1.5",
+      "name": "FASHN VTON v1.5",
+      "task": "virtual_tryon",
+      "phase": 1,
+      "engine": "native:fashn_vton",
+      "description": "Model Virtual Try-On không cần mask, sinh ảnh trực tiếp trong không gian pixel. Hỗ trợ áo (tops), quần/váy (bottoms), đầm/jumpsuit (one-pieces). Chạy bằng mã Python chính thức của tác giả trong một môi trường riêng (không qua ComfyUI vì chưa có node chính thức).",
+      "license": {
+        "code": "Apache-2.0",
+        "weights": "Apache-2.0",
+        "dependencies": [
+          {
+            "name": "DWPose (nhận diện tư thế)",
+            "license": "Apache-2.0"
+          },
+          {
+            "name": "YOLOX",
+            "license": "Apache-2.0"
+          },
+          {
+            "name": "fashn-human-parser (phân vùng cơ thể)",
+            "license": "NVIDIA Source Code License for SegFormer – chỉ cho phép sử dụng phi thương mại"
+          }
+        ],
+        "commercial_use": "needs_review",
+        "notes": "Code và trọng số model try-on là Apache-2.0 (cho phép thương mại). TUY NHIÊN pipeline chính thức bắt buộc tải 'fashn-human-parser', là bản tinh chỉnh từ SegFormer và kế thừa giấy phép NVIDIA chỉ cho phép dùng phi thương mại. Trước khi dùng cho Affiliate (thương mại) bạn cần tự đánh giá rủi ro pháp lý hoặc thay thế bộ human parser.",
+        "sources": [
+          "https://github.com/fashn-AI/fashn-vton-1.5",
+          "https://huggingface.co/fashn-ai/fashn-vton-1.5",
+          "https://github.com/fashn-AI/fashn-human-parser",
+          "https://github.com/NVlabs/SegFormer/blob/master/LICENSE"
+        ]
+      },
+      "requirements": {
+        "min_vram_gb": 8,
+        "recommended_vram_gb": 12,
+        "min_ram_gb": 16,
+        "disk_gb": 7.5,
+        "vram_note": "Tác giả không công bố VRAM tối thiểu trên GitHub; ~8 GB là số liệu từ bản sao model card, CHƯA được xác minh. Dung lượng gồm trọng số (~2.3 GB) + PyTorch CUDA (~5 GB).",
+        "cpu_fallback": "Có thể chạy trên CPU (float32) nhưng rất chậm (nhiều phút mỗi ảnh); không khuyến nghị."
+      },
+      "install": {
+        "method": "script",
+        "script_windows": "engines\\install_fashn_vton.bat",
+        "notes": "Script tạo môi trường Python riêng, cài PyTorch CUDA, cài fashn-vton từ GitHub chính thức và tải trọng số từ Hugging Face (fashn-ai). Cần Internet. Chỉ chạy khi bạn đồng ý."
+      },
+      "files": [],
+      "categories": [
+        "tops",
+        "bottoms",
+        "one-pieces"
+      ],
+      "verified_in_app": false,
+      "verification_note": "Tích hợp được viết theo API chính thức (TryOnPipeline) nhưng chưa chạy thử trên GPU thật trong môi trường phát triển (không có GPU). Hãy bấm 'Kiểm tra model' sau khi cài."
+    },
+    {
+      "key": "catvton",
+      "name": "CatVTON",
+      "task": "virtual_tryon",
+      "phase": 1,
+      "engine": "comfyui",
+      "description": "Model Try-On nhẹ dựa trên Stable Diffusion inpainting. Có node ComfyUI cộng đồng.",
+      "license": {
+        "code": "CC BY-NC-SA 4.0",
+        "weights": "CC BY-NC-SA 4.0",
+        "dependencies": [],
+        "commercial_use": "not_allowed",
+        "notes": "Giấy phép phi thương mại (NC). KHÔNG dùng cho video Affiliate kiếm tiền. Chỉ dùng thử nghiệm cá nhân khi đã tắt 'Mục đích thương mại' trong Cài đặt.",
+        "sources": [
+          "https://huggingface.co/zhengchong/CatVTON",
+          "https://github.com/Zheng-Chong/CatVTON"
+        ]
+      },
+      "requirements": {
+        "min_vram_gb": 8,
+        "recommended_vram_gb": 12,
+        "min_ram_gb": 16,
+        "disk_gb": 6,
+        "vram_note": "Theo README của tác giả (<8 GB ở 1024x768)."
+      },
+      "install": {
+        "method": "comfyui_workflow",
+        "notes": "Cài node pack trong ComfyUI Manager, xuất workflow dạng API rồi nhập vào mục Model Manager > Workflow."
+      },
+      "files": [],
+      "verified_in_app": false
+    },
+    {
+      "key": "idm-vton",
+      "name": "IDM-VTON",
+      "task": "virtual_tryon",
+      "phase": 1,
+      "engine": "comfyui",
+      "description": "Model Try-On chất lượng cao dựa trên SDXL, nặng.",
+      "license": {
+        "code": "CC BY-NC-SA 4.0",
+        "weights": "CC BY-NC-SA 4.0",
+        "dependencies": [],
+        "commercial_use": "not_allowed",
+        "notes": "Giấy phép phi thương mại. Không dùng cho mục đích Affiliate.",
+        "sources": [
+          "https://github.com/yisol/IDM-VTON"
+        ]
+      },
+      "requirements": {
+        "min_vram_gb": 16,
+        "recommended_vram_gb": 24,
+        "min_ram_gb": 32,
+        "disk_gb": 25,
+        "vram_note": "Ước tính theo kích thước SDXL + các encoder; rất nặng."
+      },
+      "install": {
+        "method": "comfyui_workflow",
+        "notes": "Không khuyến nghị."
+      },
+      "files": [],
+      "verified_in_app": false
+    },
+    {
+      "key": "leffa",
+      "name": "Leffa (virtual try-on)",
+      "task": "virtual_tryon",
+      "phase": 1,
+      "engine": "comfyui",
+      "description": "Try-On / pose transfer dựa trên flow field attention.",
+      "license": {
+        "code": "MIT (theo model card)",
+        "weights": "MIT (theo model card)",
+        "dependencies": [
+          {
+            "name": "Dữ liệu huấn luyện VITON-HD / DressCode",
+            "license": "Phi thương mại"
+          }
+        ],
+        "commercial_use": "needs_review",
+        "notes": "Model card ghi MIT nhưng trọng số được huấn luyện trên VITON-HD (CC BY-NC 4.0) và DressCode (giấy phép hạn chế). Quyền dùng thương mại chưa rõ ràng – cần tư vấn pháp lý.",
+        "sources": [
+          "https://huggingface.co/franciszzj/Leffa",
+          "https://github.com/franciszzj/Leffa"
+        ]
+      },
+      "requirements": {
+        "min_vram_gb": 12,
+        "recommended_vram_gb": 16,
+        "min_ram_gb": 16,
+        "disk_gb": 15,
+        "vram_note": "Ước tính, chưa xác minh."
+      },
+      "install": {
+        "method": "comfyui_workflow",
+        "notes": "Chỉ dùng khi đã đánh giá giấy phép."
+      },
+      "files": [],
+      "verified_in_app": false
+    },
+    {
+      "key": "wan2.2-ti2v-5b",
+      "name": "Wan 2.2 TI2V 5B (Image-to-Video)",
+      "task": "image_to_video",
+      "phase": 2,
+      "engine": "comfyui",
+      "workflow_key": "wan22_ti2v_5b_i2v",
+      "description": "Model tạo video từ ảnh/văn bản 5 tỉ tham số, chạy được trên GPU phổ thông nhờ cơ chế offload của ComfyUI. Mặc định 24 fps, tối đa ~5 giây mỗi đoạn (121 khung hình).",
+      "license": {
+        "code": "Apache-2.0",
+        "weights": "Apache-2.0",
+        "dependencies": [
+          {
+            "name": "UMT5-XXL text encoder (bản đóng gói của Comfy-Org)",
+            "license": "Apache-2.0"
+          }
+        ],
+        "commercial_use": "allowed",
+        "notes": "Apache-2.0 cho phép thương mại. Bạn vẫn chịu trách nhiệm về nội dung tạo ra và quyền với ảnh đầu vào.",
+        "sources": [
+          "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B",
+          "https://docs.comfy.org/tutorials/video/wan/wan2_2"
+        ]
+      },
+      "requirements": {
+        "min_vram_gb": 8,
+        "recommended_vram_gb": 12,
+        "min_ram_gb": 16,
+        "disk_gb": 16.9,
+        "vram_note": "Tài liệu ComfyUI: 'vừa 8 GB VRAM với offloading gốc của ComfyUI'. 720p nên có ≥12 GB. RAM khuyến nghị 32 GB."
+      },
+      "install": {
+        "method": "comfyui_files",
+        "notes": "Tải 3 file vào thư mục models của ComfyUI."
+      },
+      "files": [
+        {
+          "name": "wan2.2_ti2v_5B_fp16.safetensors",
+          "dest": "diffusion_models",
+          "size_gb": 9.31,
+          "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/diffusion_models/wan2.2_ti2v_5B_fp16.safetensors"
+        },
+        {
+          "name": "umt5_xxl_fp8_e4m3fn_scaled.safetensors",
+          "dest": "text_encoders",
+          "size_gb": 6.27,
+          "url": "https://huggingface.co/Comfy-Org/Wan_2.1_ComfyUI_repackaged/resolve/main/split_files/text_encoders/umt5_xxl_fp8_e4m3fn_scaled.safetensors"
+        },
+        {
+          "name": "wan2.2_vae.safetensors",
+          "dest": "vae",
+          "size_gb": 1.31,
+          "url": "https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors"
+        }
+      ],
+      "verified_in_app": false,
+      "verification_note": "Workflow được dựng từ template chính thức của ComfyUI (video_wan2_2_5B_ti2v) và đã kiểm tra tên node với mã nguồn ComfyUI, nhưng chưa chạy trên GPU thật trong môi trường phát triển."
+    },
+    {
+      "key": "wan2.2-i2v-a14b",
+      "name": "Wan 2.2 I2V A14B (fp8)",
+      "task": "image_to_video",
+      "phase": 2,
+      "engine": "comfyui",
+      "description": "Model video chất lượng cao hơn, gồm 2 model 14B (high noise + low noise). Rất nặng.",
+      "license": {
+        "code": "Apache-2.0",
+        "weights": "Apache-2.0",
+        "dependencies": [],
+        "commercial_use": "allowed",
+        "notes": "Apache-2.0.",
+        "sources": [
+          "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B"
+        ]
+      },
+      "requirements": {
+        "min_vram_gb": 24,
+        "recommended_vram_gb": 32,
+        "min_ram_gb": 64,
+        "disk_gb": 40,
+        "vram_note": "Chỉ dành cho GPU cao cấp (RTX 4090/5090). Hãy dùng template chính thức trong ComfyUI."
+      },
+      "install": {
+        "method": "comfyui_workflow",
+        "notes": "Dùng Workflow > Browse Templates > Video trong ComfyUI để tải, sau đó xuất API và nhập vào ứng dụng."
+      },
+      "files": [],
+      "verified_in_app": false
+    },
+    {
+      "key": "opencv-face-yunet-sface",
+      "name": "OpenCV YuNet + SFace (nhận diện & so khớp khuôn mặt)",
+      "task": "face_recognition",
+      "phase": 2,
+      "engine": "native:opencv",
+      "description": "Dùng cho Face Consistency Validator (Phase 2): phát hiện khuôn mặt và tính độ tương đồng giữa ảnh gốc và ảnh/video tạo ra. Nhẹ, chạy tốt trên CPU.",
+      "license": {
+        "code": "Apache-2.0 (OpenCV)",
+        "weights": "YuNet: MIT, SFace: Apache-2.0",
+        "dependencies": [],
+        "commercial_use": "allowed",
+        "notes": "Được chọn thay cho InsightFace vì model InsightFace (buffalo_l...) chỉ cho phép nghiên cứu phi thương mại.",
+        "sources": [
+          "https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet",
+          "https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface"
+        ]
+      },
+      "requirements": {
+        "min_vram_gb": 0,
+        "recommended_vram_gb": 0,
+        "min_ram_gb": 4,
+        "disk_gb": 0.05,
+        "vram_note": "Chạy trên CPU."
+      },
+      "install": {
+        "method": "phase2",
+        "notes": "Sẽ tích hợp ở Phase 2."
+      },
+      "files": [],
+      "verified_in_app": false
+    },
+    {
+      "key": "insightface-buffalo",
+      "name": "InsightFace buffalo_l / antelopev2",
+      "task": "face_recognition",
+      "phase": 2,
+      "engine": "none",
+      "description": "Được liệt kê để giải thích lý do KHÔNG sử dụng.",
+      "license": {
+        "code": "MIT",
+        "weights": "Chỉ dùng nghiên cứu phi thương mại",
+        "dependencies": [],
+        "commercial_use": "not_allowed",
+        "notes": "Code InsightFace là MIT nhưng các model nhận diện khuôn mặt tải sẵn chỉ cho phép nghiên cứu phi thương mại. Ứng dụng không dùng các model này.",
+        "sources": [
+          "https://github.com/deepinsight/insightface#license"
+        ]
+      },
+      "requirements": {
+        "min_vram_gb": 0,
+        "recommended_vram_gb": 0,
+        "min_ram_gb": 4,
+        "disk_gb": 0.3
+      },
+      "install": {
+        "method": "none",
+        "notes": "Không hỗ trợ."
+      },
+      "files": [],
+      "verified_in_app": false
+    },
+    {
+      "key": "piper-vi-vais1000",
+      "name": "Piper TTS – giọng tiếng Việt vais1000 (medium)",
+      "task": "tts",
+      "phase": 3,
+      "engine": "native:piper",
+      "description": "Giọng đọc tiếng Việt chạy offline, rất nhẹ (CPU). Chất lượng ở mức khá.",
+      "license": {
+        "code": "Piper gốc (rhasspy/piper): MIT – bản mới OHF-Voice/piper1-gpl: GPL-3.0",
+        "weights": "MIT (theo trang rhasspy/piper-voices)",
+        "dependencies": [],
+        "commercial_use": "needs_review",
+        "notes": "Trang Hugging Face ghi MIT; cần đọc MODEL_CARD để kiểm tra điều khoản của bộ dữ liệu VAIS-1000 trước khi dùng thương mại.",
+        "sources": [
+          "https://huggingface.co/rhasspy/piper-voices/tree/main/vi/vi_VN/vais1000/medium"
+        ]
+      },
+      "requirements": {
+        "min_vram_gb": 0,
+        "recommended_vram_gb": 0,
+        "min_ram_gb": 4,
+        "disk_gb": 0.07,
+        "vram_note": "Chạy trên CPU."
+      },
+      "install": {
+        "method": "phase3",
+        "notes": "Sẽ tích hợp ở Phase 3. Hiện tại có thể tải lên file giọng đọc của bạn."
+      },
+      "files": [],
+      "verified_in_app": false
+    },
+    {
+      "key": "kokoro-82m",
+      "name": "Kokoro 82M TTS",
+      "task": "tts",
+      "phase": 3,
+      "engine": "native:kokoro",
+      "description": "TTS nhẹ, chất lượng tốt nhưng KHÔNG hỗ trợ tiếng Việt.",
+      "license": {
+        "code": "Apache-2.0",
+        "weights": "Apache-2.0",
+        "dependencies": [],
+        "commercial_use": "allowed",
+        "notes": "Không có giọng tiếng Việt nên không phù hợp nội dung Việt.",
+        "sources": [
+          "https://huggingface.co/hexgrad/Kokoro-82M"
+        ]
+      },
+      "requirements": {
+        "min_vram_gb": 0,
+        "recommended_vram_gb": 0,
+        "min_ram_gb": 4,
+        "disk_gb": 0.4
+      },
+      "install": {
+        "method": "phase3",
+        "notes": "Chỉ dùng cho video tiếng Anh."
+      },
+      "files": [],
+      "verified_in_app": false
+    }
+  ]
+}
