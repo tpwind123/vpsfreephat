@@ -1,0 +1,6 @@
+# AutoClip - thư viện Python cần cài (pip install -r requirements.txt)
+yt-dlp>=2024.10.0
+faster-whisper>=1.1.0
+Pillow>=10.0
+gradio>=6.0,<7
+numpy
