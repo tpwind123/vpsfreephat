@@ -1,4 +1,4 @@
-﻿# Cài bộ cài thật, mở app, thao tác giao diện từ đầu đến cuối, rồi gỡ. Chỉ dùng trên máy CI (có ghi registry của người dùng hiện tại).
+﻿# Cài bộ cài thật, mở app, thao tác giao diện từ đầu đến cuối, rồi gỡ. Chỉ dùng trên máy CI (có ghi chính sách WebView2 vào registry của máy).
 param([Parameter(Mandatory)][string]$Setup, [Parameter(Mandatory)][string]$Video, [string]$Shots = 'anh-chup')
 $ErrorActionPreference = 'Stop'
 $fail = $false
@@ -21,26 +21,12 @@ function Stop-App {
   Get-Process $exe.BaseName -ErrorAction SilentlyContinue | Stop-Process -Force
   Start-Sleep 6
 }
-$env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = $cdpArgs
-function Set-Policy([string]$root) {
-  $key = "${root}:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
-  New-Item $key -Force | Out-Null; Set-ItemProperty $key $exe.Name $cdpArgs
-}
-$ways = [ordered]@{
-  'biến môi trường' = { Start-Process $exe.FullName }
-  'chính sách cấp máy' = { Set-Policy HKLM; Start-Process $exe.FullName }
-  'thư mục dữ liệu riêng' = { $env:WEBVIEW2_USER_DATA_FOLDER = "$env:TEMP\wv2-thu"; Start-Process $exe.FullName }
-}
-$ready = $false
-foreach ($w in $ways.GetEnumerator()) {
-  & $w.Value
-  $ready = Wait-Port 20
-  Write-Output "Mở app bằng [$($w.Key)]: cổng điều khiển $(if ($ready) { 'đã mở' } else { 'KHÔNG mở' })"
-  if ($ready) { break }
-  Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | Where-Object { $_.CommandLine -notmatch '--type=' } | ForEach-Object { "  $($_.CommandLine)" }
-  Get-NetTCPConnection -State Listen | Where-Object { $_.LocalPort -in $port, 9223 -or (Get-Process -Id $_.OwningProcess).Name -match 'webview|aivc' } | ForEach-Object { "  nghe $($_.LocalAddress):$($_.LocalPort) $((Get-Process -Id $_.OwningProcess).Name)" }
-  Stop-App
-}
+# CI chạy bằng quyền quản trị; đã thử biến môi trường và chính sách HKCU đều không mở được cổng, chỉ HKLM có tác dụng.
+$key = 'HKLM:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+New-Item $key -Force | Out-Null; Set-ItemProperty $key $exe.Name $cdpArgs
+Start-Process $exe.FullName
+$ready = Wait-Port 60
+if (-not $ready) { Write-Output 'LỖI: app không mở cổng điều khiển sau 60 giây' }
 
 if ($ready) {
   node desktop/e2e/golden.cjs --cdp "http://127.0.0.1:$port" --video $Video --install 1 --timeout 1500 --shots $Shots
