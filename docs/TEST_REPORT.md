@@ -18,17 +18,17 @@ Video thử: giọng đọc tổng hợp tiếng Việt có tạp âm, người 
 
 ## 13 tiêu chí nghiệm thu
 
-Chạy bằng `scripts/acceptance.py` trên backend **đã đóng gói**, Windows, video A (138 giây, 4 sản phẩm):
+Chạy bằng `scripts/acceptance.py` trên backend **đã đóng gói**, Windows, video A (139 giây, 4 sản phẩm):
 
 | # | Tiêu chí | Kết quả | Số đo |
 |---|---|---|---|
-| 1 | Nhập video | Đạt | 1280×720, 138 giây |
-| 2 | Transcript có timestamp | Đạt | 35 câu, sai 17,3 % số từ (WER) |
+| 1 | Nhập video | Đạt | 1280×720, 139 giây |
+| 2 | Transcript có timestamp | Đạt | 35 câu, sai 16,2 % số từ (WER) |
 | 3 | Phát hiện sản phẩm | Đạt | Đủ 4 sản phẩm, không thừa |
-| 4 | Phân nhóm các đoạn | Đạt | Đúng 92,0 % thời lượng |
+| 4 | Phân nhóm các đoạn | Đạt | Đúng 98,2 % thời lượng |
 | 5 | Mỗi sản phẩm có clip riêng | Đạt | 5 clip |
 | 6 | Không cắt mất câu | Đạt | 0 từ bị cắt ngang ở 10 điểm cắt |
-| 7 | Phụ đề đồng bộ | Đạt | Trung vị lệch 0,06 giây; p90 0,66 giây (tính theo đầu câu) |
+| 7 | Phụ đề đồng bộ | Đạt | Trung vị lệch 0,05 giây; p90 0,62 giây (tính theo đầu câu) |
 | 8 | Crop 9:16 | Đạt | 1080×1920 |
 | 9 | Preview | Đạt | |
 | 10 | Chỉnh sửa | Đạt | Đổi điểm cắt, tiêu đề, phụ đề |
@@ -72,7 +72,7 @@ Sản phẩm AI chưa chắc được gắn nhãn *Cần kiểm tra*: 1/3 món t
 
 | Bộ | Số test | Linux | Windows |
 |---|---|---|---|
-| Backend (pytest) | 91 | Đạt | Đạt |
+| Backend (pytest) | 92 | Đạt | Đạt |
 | Giao diện (vitest) + kiểm tra kiểu | 7 | Đạt | Đạt |
 
 Có test riêng cho: retry, hủy, tạm dừng, tiếp tục, hạ cấu hình khi hết bộ nhớ; checksum và cập nhật model; chuyển thư mục, sao lưu, khôi phục; backend chỉ nghe ở 127.0.0.1, từ chối yêu cầu sai token hoặc từ trang web khác, tự tắt khi app chết.
