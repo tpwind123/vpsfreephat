@@ -20,19 +20,30 @@ export async function connect(): Promise<void> {
   if (!saved) throw new ApiError("Chưa kết nối backend. Mở trang kèm ?port=…&token=… của lệnh `python -m aivc serve`.");
   backend = JSON.parse(saved) as Backend;
 }
+/** Backend chết thì vỏ Tauri bật lại với cổng mới; gộp các yêu cầu đồng thời thành một lần nối. */
+let pending: Promise<void> | null = null;
+const reconnect = () => (pending ??= connect().finally(() => { pending = null; }));
 const base = () => `http://127.0.0.1:${backend?.port}`;
 
 export async function api<T>(method: string, path: string, body?: unknown): Promise<T> {
   if (!backend) throw new ApiError("Chưa kết nối backend.");
+  const send = () => fetch(base() + path, {
+    method,
+    headers: { Authorization: `Bearer ${backend?.token}`, ...(body !== undefined && { "Content-Type": "application/json" }) },
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
   let r: Response;
   try {
-    r = await fetch(base() + path, {
-      method,
-      headers: { Authorization: `Bearer ${backend.token}`, ...(body !== undefined && { "Content-Type": "application/json" }) },
-      body: body === undefined ? undefined : JSON.stringify(body),
-    });
+    r = await send();
   } catch {
-    throw new ApiError("Mất kết nối với bộ xử lý. Ứng dụng đang thử kết nối lại.", "network");
+    try {
+      if (!isTauri()) throw new Error("trình duyệt");
+      await reconnect();
+      if (method !== "GET") throw new Error("không tự gửi lại thao tác ghi");
+      r = await send();
+    } catch {
+      throw new ApiError("Mất kết nối với bộ xử lý video.", "network", "Ứng dụng đang tự khởi động lại bộ xử lý. Thử lại sau vài giây.");
+    }
   }
   const data = await r.json().catch(() => ({}));
   if (!r.ok) throw new ApiError(data.message ?? `Lỗi HTTP ${r.status}`, data.code, data.hint ?? "", r.status);

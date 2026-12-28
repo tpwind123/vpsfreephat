@@ -33,7 +33,7 @@ def phonetic(tok: str) -> str:
         return "ch" + tok[2:]
     if tok.startswith("s") and not tok.startswith("sh"):
         return "x" + tok[1:]
-    if tok.startswith("gi") and len(tok) > 3:
+    if tok.startswith("gi") and len(strip_accents(tok)) > 2 and strip_accents(tok)[2] in "aeiouy":  # "giữ" = "dữ"
         return "d" + tok[2:]
     if tok.startswith("r"):
         return "d" + tok[1:]
@@ -49,7 +49,7 @@ def _cue(words: str) -> re.Pattern:
 TRANSITION = _cue(
     "tiếp theo|tiếp đến|kế tiếp|chuyển sang|chuyển qua|qua sản phẩm|sang sản phẩm|sản phẩm thứ|sản phẩm đầu tiên|"
     "sản phẩm cuối|món tiếp|mẫu tiếp|em giới thiệu|mình giới thiệu|xin giới thiệu|giới thiệu cho|giới thiệu đến|"
-    "đến với|bây giờ là|lên cho em|lên sản phẩm"
+    "đến với|bây giờ là|giờ qua|giờ tới|giờ đến|món thứ|mẫu thứ|tiếp nữa|cuối cùng là|lên cho em|lên sản phẩm"
 )
 SELLING = _cue(
     "giá|giảm giá|giảm còn|chỉ còn|chỉ có|mua|chốt|chốt đơn|đặt hàng|giỏ hàng|giỏ vàng|link|mã|voucher|freeship|"
@@ -72,7 +72,7 @@ HOOK = _cue(
 CHATTER = _cue(
     "xin chào|chào cả nhà|chào mọi người|chào các|em chào|mình chào|chào chị|chào anh|chào bạn|cảm ơn|đã theo dõi|mới vào|"
     "thả tim|chia sẻ live|chia sẻ livestream|bấm theo dõi|nhấn theo dõi|"
-    "follow|vào xem live|xem live|tương tác|chờ em|đợi em|mic|âm thanh ổn|có nghe|nghe rõ|tạm biệt|hẹn gặp|chúc cả nhà|"
+    "follow|vào xem live|xem live|tương tác|chờ em|đợi em|mic|âm thanh ổn|có nghe|nghe rõ|tạm biệt|hẹn gặp|chúc cả nhà|chúc mọi người|ngủ ngon|tắt live|xin phép|theo dõi kênh|"
     "ăn cơm chưa|đang xem ở đâu"
 )
 NEGATIVE = _cue("chờ em xíu|chờ xíu|đợi xíu|lỗi mạng|mất mạng|lag|rớt mạng|em quên|nhầm|xin lỗi")

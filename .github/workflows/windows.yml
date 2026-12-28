@@ -77,7 +77,7 @@ jobs:
             curl -sSfL --retry 3 -o "$RUNNER_TEMP/tts/$f" "https://huggingface.co/rhasspy/piper-voices/resolve/main/vi/vi_VN/vais1000/medium/$f"
           done
           make() { backend/.venv/Scripts/python scripts/make_test_video.py --voice "$RUNNER_TEMP/tts/vi_VN-vais1000-medium.onnx" --face scripts/data/chan_dung_nasa.jpg "$@"; }
-          make --out "$RUNNER_TEMP/live.mp4" & make --script scripts/data/kich_ban_doi_chung.json --out "$RUNNER_TEMP/live2.mp4" & wait
+          make --out "$RUNNER_TEMP/live.mp4" & make --script scripts/data/kich_ban_doi_chung_3.json --out "$RUNNER_TEMP/live2.mp4" & wait
       - name: Nghiệm thu backend đã đóng gói
         run: |
           backend/.venv/Scripts/python scripts/acceptance.py "$RUNNER_TEMP/live.mp4" --truth "$RUNNER_TEMP/live.truth.json" \

@@ -97,6 +97,8 @@ def ffprobe(path: str) -> dict:
 MATCH = {
     "sunscreen": "chống nắng", "airfryer": "nồi chiên", "tshirt": "áo thun", "headphone": "tai nghe",
     "lipstick": "son", "bottle": "bình giữ nhiệt", "hairdryer": "máy sấy", "fishsauce": "nước mắm",
+    "backpack": "balo", "keyboard": "bàn phím", "vitamin": "vitamin", "blanket": "chăn",
+    "serum": "serum", "fan": "quạt", "lego": "xếp hình", "shoes": "giày",
 }
 
 

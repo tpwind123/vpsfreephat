@@ -8,6 +8,7 @@ Viterbi chọn chuỗi trạng thái nhất quán theo thời gian; forward-back
 from __future__ import annotations
 
 import re
+import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 
@@ -16,6 +17,8 @@ import numpy as np
 from .text import (
     PRICE,
     STOP_AFTER,
+    TOKEN,
+    Hit,
     Matcher,
     clean_title,
     fold,
@@ -104,6 +107,49 @@ def discover(units: list[dict], known: Matcher) -> list[str]:
     return [" ".join(g) for g in keep[:15]]
 
 
+def head_only(text: str, hits: list[Hit]) -> list[Hit]:
+    """Danh từ chính đứng trước trong tiếng Việt: "balo laptop" là balo, "ốp điện thoại" là cái ốp.
+
+    Chỉ gộp khi hai tên dính liền nhau, không có dấu phẩy hay dấu cộng ở giữa ("son + kem" vẫn là hai món).
+    """
+    pos = [m.span() for m in TOKEN.finditer(unicodedata.normalize("NFC", text))]
+    out: list[Hit] = []
+    end = -1
+    for h in sorted(hits, key=lambda h: h.start):
+        glued = h.start == end and not text[pos[h.start - 1][1] : pos[h.start][0]].strip()
+        if glued and h.key.startswith("L:") and out[-1].start != h.start:
+            end = h.end
+            continue
+        out.append(h)
+        end = max(end, h.end)
+    return out
+
+
+def priced_banners(texts: list[dict]) -> set[int]:
+    """Các dòng chữ hiện cùng lúc với một mức giá, và chỉ hiện trong một phần buổi live."""
+    priced: set[float] = set()
+    for g in texts:
+        if g["presence"] < 0.35 and PRICE.search(g["text"]):
+            priced |= set(g["times"])
+    return {i for i, g in enumerate(texts) if g["presence"] < 0.35 and len(g["times"]) >= 2 and sum(t in priced for t in g["times"]) >= 0.7 * len(g["times"])}
+
+
+def banner_names(texts: list[dict], known: Matcher) -> list[str]:
+    """Tên lạ trên banner đi kèm giá: chưa có trong từ điển nhưng gần như chắc chắn là sản phẩm đang bán."""
+    out: list[str] = []
+    for i in sorted(priced_banners(texts)):
+        g = texts[i]
+        name = clean_title(g["text"])
+        tk = tokens(name)
+        if len(g["times"]) < 3 or not 2 <= len(tk) <= 8 or sum(c.isalpha() for c in name) < 6:
+            continue
+        if known.find(tokens(g["text"]), allow_bare=True):
+            continue
+        if all(similar(fold(name), fold(x)) < 0.7 for x in out):
+            out.append(name)
+    return out[:15]
+
+
 class Segmenter:
     def __init__(
         self,
@@ -184,21 +230,28 @@ class Segmenter:
             if key not in cands:
                 cands[key] = Candidate(key, name[:1].upper() + name[1:], "discovered", query=name)
                 m.add(name, key, 0.9)
+        for name in banner_names(self.texts, m):
+            key = f"D:{fold(name)}"
+            if key not in cands:
+                cands[key] = Candidate(key, name[:1].upper() + name[1:], "discovered", query=name)
+                m.add(name, key, 0.9)
 
         heads: dict[int, set[str]] = defaultdict(set)  # câu → sản phẩm chỉ được gọi bằng một từ ("nồi", "áo")
         busy: list[set[int]] = []
         for i, tk in enumerate(self.toks):
-            found = m.find(tk)
+            found = head_only(self.u[i]["text"], m.find(tk))
             busy.append({p for h in found for p in range(h.start, h.end)})
             for h in found:
                 if h.end - h.start == 1 and h.key.startswith("L:"):
                     heads[i].add(h.key)
                 self.speech[h.key][i] = min(1.6, self.speech[h.key].get(i, 0) + h.weight)
         line_hits: list[dict[str, float]] = []
-        for g in self.texts:
+        priced = priced_banners(self.texts)
+        for ti, g in enumerate(self.texts):
             hits: dict[str, float] = {}
-            for h in m.find(tokens(g["text"]), allow_bare=True):
-                hits[h.key] = max(hits.get(h.key, 0), h.weight)
+            for h in head_only(g["text"], m.find(tokens(g["text"]), allow_bare=True)):
+                # Tên hàng kèm giá trên banner là bằng chứng mạnh, kể cả tên một âm tiết ("balo", "son").
+                hits[h.key] = max(hits.get(h.key, 0), h.weight, 1.3 if ti in priced else 0)
             # Banner hiện gần như suốt buổi live thì không nói lên điều gì về thời điểm này.
             fade = float(np.clip((0.7 - g["presence"]) / 0.35, 0, 1))
             line_hits.append({k: w * fade for k, w in hits.items()})
@@ -304,7 +357,7 @@ class Segmenter:
             if c.source == "known":
                 ok = s_sum >= 0.8 or len(oc) >= 1
             elif c.source in ("discovered", "llm"):
-                ok = s_sum >= 1.8
+                ok = s_sum >= 1.8 or len(oc) >= 3
             else:
                 ok = s_sum >= 1.7 or (s_sum >= 0.6 and len(oc) >= 1) or len(oc) >= 3
             if ok:

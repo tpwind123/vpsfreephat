@@ -1,4 +1,4 @@
-from aivc.pipeline.text import PRICE, Matcher, clean_title, fold, lexicon, parse_price, tokens
+from aivc.pipeline.text import PRICE, Matcher, clean_title, fold, lexicon, parse_price, phonetic, tokens
 
 
 def matcher():
@@ -61,3 +61,11 @@ def test_million_prices():
     assert parse_price("giá 1 triệu 2 thôi") == 1200000
     assert parse_price("1tr290 nha") == 1290000
     assert parse_price("2,5 triệu") == 2500000
+
+
+def test_mishearing_giu_as_du():
+    """Whisper hay viết "giữ nhiệt" thành "dữ nhiệt" (lỗi gặp ở video đối chứng)."""
+    m = Matcher()
+    m.add("bình giữ nhiệt", "b")
+    assert [h.key for h in m.find(tokens("giờ qua cái bình dữ nhiệt nè"))] == ["b"]
+    assert phonetic("gì") == "gì"

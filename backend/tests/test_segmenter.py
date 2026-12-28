@@ -111,3 +111,25 @@ def test_misheard_two_syllable_name_counts_when_product_is_known():
     lines = ["Em chuyển qua mẫu áo thun cotton.", "Táo thun này vải mát.", "Có đủ size.", "Táo thun form rộng.", "Áo thun giá 99 nghìn."]
     res = Segmenter(units(lines + CREAM), []).run()
     assert names(res)[0].startswith("Áo thun") and res.segments[0]["evidence"]["mentions"] >= 4
+
+
+def test_head_noun_wins_in_compound_name():
+    texts = [
+        {"text": "BALO LAPTOP TOMTOC", "key": "", "times": [0, 4, 8, 12], "presence": 0.3},
+        {"text": "Giá sốc 320K", "key": "", "times": [0, 4, 8, 12], "presence": 0.3},
+    ]
+    lines = ["Bó lô này có ngăn chống sốc.", "Quai đeo có đệm nên đeo cả ngày.", "Bó lô này em để giá 320 nghìn.", "Đi mưa nhỏ không thấm nước."]
+    res = Segmenter(units(lines + FRYER, texts={i: [0, 1] for i in range(4)}), texts).run()
+    assert names(res) == ["Balo Laptop Tomtoc", "Nồi chiên không dầu"]
+    assert res.segments[0]["needs_review"]
+
+
+def test_unknown_product_on_priced_banner_is_flagged_for_review():
+    texts = [
+        {"text": "BỘ KIT ZENBO X1", "key": "", "times": [0, 4, 8, 12, 16], "presence": 0.3},
+        {"text": "Chỉ còn 199K", "key": "", "times": [0, 4, 8, 12, 16], "presence": 0.3},
+    ]
+    lines = ["Cái này hay lắm cả nhà ơi.", "Lắp vô là chạy liền.", "Bên em bảo hành một năm.", "Mua liền kẻo hết nha.", "Hàng này về ít lắm."]
+    res = Segmenter(units(lines + FRYER, texts={i: [0, 1] for i in range(5)}), texts).run()
+    assert names(res) == ["Bộ Kit Zenbo X1", "Nồi chiên không dầu"]
+    assert res.segments[0]["needs_review"]

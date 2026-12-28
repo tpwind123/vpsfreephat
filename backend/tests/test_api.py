@@ -48,12 +48,16 @@ def test_real_server_listens_on_loopback_and_dies_with_parent(home):
     srv = subprocess.Popen([sys.executable, "-m", "aivc", "serve", "--parent-pid", str(parent.pid)], stdout=subprocess.PIPE, env={**os.environ, "AIVC_TOKEN": "t"})
     try:
         info = json.loads(srv.stdout.readline())
-        assert info["pid"] == srv.pid and info["token"] == "t"
-        addrs = {c.laddr.ip for c in psutil.Process(srv.pid).net_connections() if c.status == "LISTEN"}
+        # Trên Windows, python.exe của venv chỉ là trình khởi động: server thật là tiến trình con của nó.
+        real = psutil.Process(info["pid"])
+        assert srv.pid in (real.pid, real.ppid()) and info["token"] == "t"
+        addrs = {c.laddr.ip for c in real.net_connections() if c.status == "LISTEN"}
         assert addrs == {"127.0.0.1"}
         parent.kill()
         parent.wait()
         srv.wait(15)
+        psutil.wait_procs([real], 5)
+        assert not real.is_running()
     finally:
         parent.kill()
         srv.kill()
