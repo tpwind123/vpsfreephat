@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+target/
+backend/build-out/
+desktop/src-tauri/resources/backend/
+desktop/src-tauri/resources/ffmpeg/
+desktop/src-tauri/gen/schemas/
+*.log
+.DS_Store

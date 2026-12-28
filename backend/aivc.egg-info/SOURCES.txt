@@ -1,0 +1,15 @@
+pyproject.toml
+aivc.egg-info/PKG-INFO
+aivc.egg-info/SOURCES.txt
+aivc.egg-info/dependency_links.txt
+aivc.egg-info/requires.txt
+aivc.egg-info/top_level.txt
+aivc/assets/fonts/BeVietnamPro-Bold.ttf
+aivc/assets/fonts/BeVietnamPro-Medium.ttf
+aivc/assets/fonts/BeVietnamPro-Regular.ttf
+aivc/assets/fonts/BeVietnamPro-SemiBold.ttf
+aivc/assets/fonts/OFL.txt
+aivc/assets/models/face-yunet/yunet.onnx
+aivc/assets/models/ocr-vi/det.onnx
+aivc/assets/models/ocr-vi/dict.txt
+aivc/assets/models/ocr-vi/rec.onnx

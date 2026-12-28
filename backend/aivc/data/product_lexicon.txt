@@ -1,0 +1,223 @@
+# tên chuẩn | biến thể (phẩy) | nhóm | nhãn COCO hỗ trợ (phẩy)
+# --- Mỹ phẩm, chăm sóc da
+kem chống nắng | chống nắng, sữa chống nắng, xịt chống nắng, tinh chất chống nắng, sunscreen | Mỹ phẩm | bottle
+kem dưỡng ẩm | dưỡng ẩm, kem cấp ẩm | Mỹ phẩm | bottle
+kem dưỡng da | kem dưỡng, kem dưỡng trắng | Mỹ phẩm | bottle
+kem nền | cushion, phấn nước, foundation | Mỹ phẩm | bottle
+kem che khuyết điểm | che khuyết điểm, concealer | Mỹ phẩm | bottle
+kem trị mụn | trị mụn, chấm mụn, gel trị mụn | Mỹ phẩm | bottle
+kem body | kem dưỡng thể, sữa dưỡng thể, dưỡng thể, body lotion | Mỹ phẩm | bottle
+sữa rửa mặt | gel rửa mặt, rửa mặt | Mỹ phẩm | bottle
+nước tẩy trang | tẩy trang, dầu tẩy trang, sáp tẩy trang | Mỹ phẩm | bottle
+nước hoa hồng | toner | Mỹ phẩm | bottle
+nước hoa | xịt thơm, body mist | Mỹ phẩm | bottle
+serum | tinh chất dưỡng, sê rum, huyết thanh | Mỹ phẩm | bottle
+mặt nạ | mặt nạ giấy, mặt nạ ngủ, mặt nạ đất sét | Mỹ phẩm |
+tẩy tế bào chết | tẩy da chết | Mỹ phẩm | bottle
+son môi | son, son kem, son thỏi, son tint, son bóng, son lì | Mỹ phẩm |
+son dưỡng | son dưỡng môi, dưỡng môi | Mỹ phẩm |
+phấn phủ | phấn nén, phấn bột | Mỹ phẩm |
+phấn má | má hồng, phấn má hồng | Mỹ phẩm |
+phấn mắt | bảng mắt, bảng phấn mắt | Mỹ phẩm |
+mascara | chuốt mi | Mỹ phẩm |
+kẻ mắt | bút kẻ mắt, eyeliner | Mỹ phẩm |
+chì kẻ mày | kẻ mày, chì mày | Mỹ phẩm |
+cọ trang điểm | bộ cọ | Mỹ phẩm |
+xịt khoáng | nước xịt khoáng | Mỹ phẩm | bottle
+lăn khử mùi | khử mùi, xịt khử mùi | Mỹ phẩm | bottle
+# --- Chăm sóc cá nhân
+dầu gội | dầu gội đầu | Chăm sóc cá nhân | bottle
+dầu xả | kem xả | Chăm sóc cá nhân | bottle
+kem ủ tóc | ủ tóc, hấp tóc | Chăm sóc cá nhân | bottle
+dưỡng tóc | tinh dầu dưỡng tóc, dầu dưỡng tóc | Chăm sóc cá nhân | bottle
+thuốc nhuộm tóc | nhuộm tóc | Chăm sóc cá nhân |
+sữa tắm | gel tắm | Chăm sóc cá nhân | bottle
+xà phòng | xà bông | Chăm sóc cá nhân |
+kem đánh răng | | Chăm sóc cá nhân | toothbrush
+bàn chải điện | bàn chải đánh răng điện | Chăm sóc cá nhân | toothbrush
+bàn chải đánh răng | bàn chải | Chăm sóc cá nhân | toothbrush
+tăm nước | máy tăm nước | Chăm sóc cá nhân |
+nước súc miệng | súc miệng | Chăm sóc cá nhân | bottle
+băng vệ sinh | | Chăm sóc cá nhân |
+dung dịch vệ sinh | | Chăm sóc cá nhân | bottle
+máy cạo râu | cạo râu, dao cạo râu | Chăm sóc cá nhân |
+máy sấy tóc | sấy tóc | Chăm sóc cá nhân | hair_drier
+máy uốn tóc | uốn tóc, máy làm tóc | Chăm sóc cá nhân | hair_drier
+máy triệt lông | triệt lông | Chăm sóc cá nhân |
+máy rửa mặt | | Chăm sóc cá nhân |
+máy massage | mát xa, máy mát xa, súng massage, massage cổ | Chăm sóc cá nhân |
+khẩu trang | | Chăm sóc cá nhân |
+khăn giấy | giấy ăn, giấy rút | Chăm sóc cá nhân |
+giấy vệ sinh | | Chăm sóc cá nhân |
+khăn ướt | giấy ướt | Chăm sóc cá nhân |
+bông tẩy trang | | Chăm sóc cá nhân |
+# --- Thời trang
+áo thun | áo phông, áo cotton | Thời trang |
+áo sơ mi | sơ mi | Thời trang |
+áo khoác | áo gió, áo phao, áo jean khoác | Thời trang |
+áo chống nắng | áo khoác chống nắng | Thời trang |
+áo len | cardigan | Thời trang |
+áo hoodie | hoodie, áo nỉ | Thời trang |
+áo polo | polo | Thời trang |
+áo hai dây | áo dây | Thời trang |
+áo croptop | croptop | Thời trang |
+áo dài | | Thời trang |
+áo ngực | áo lót, bra | Thời trang |
+áo mưa | | Thời trang |
+quần jean | quần bò | Thời trang |
+quần tây | quần âu | Thời trang |
+quần short | quần đùi, quần cộc | Thời trang |
+quần legging | legging | Thời trang |
+quần ống rộng | quần suông | Thời trang |
+quần lót | quần chip | Thời trang |
+quần kaki | | Thời trang |
+chân váy | | Thời trang |
+váy đầm | đầm, váy, đầm maxi, váy maxi, váy hoa | Thời trang |
+đồ bộ | bộ đồ ngủ, đồ ngủ, bộ mặc nhà, đồ mặc nhà, pijama | Thời trang |
+đồ bơi | bikini | Thời trang |
+bộ vest | áo vest, blazer | Thời trang |
+giày thể thao | sneaker, giày sneaker, giày chạy bộ | Thời trang |
+giày cao gót | cao gót | Thời trang |
+giày búp bê | | Thời trang |
+giày tây | giày da | Thời trang |
+dép | dép lê, dép quai hậu | Thời trang |
+sandal | săng đan | Thời trang |
+túi xách | túi đeo chéo, túi đeo vai, túi tote | Thời trang | handbag
+balo | ba lô | Thời trang | backpack
+ví da | ví tiền, ví cầm tay, bóp ví | Thời trang | handbag
+vali | va li | Thời trang | suitcase
+thắt lưng | dây nịt | Thời trang |
+mũ | nón, mũ lưỡi trai, mũ chống nắng, nón rộng vành | Thời trang |
+mũ bảo hiểm | nón bảo hiểm | Thời trang |
+kính mát | kính râm, mắt kính | Thời trang |
+đồng hồ thông minh | smartwatch, vòng đeo tay thông minh | Điện tử | clock
+đồng hồ đeo tay | đồng hồ | Thời trang | clock
+vòng tay | lắc tay | Thời trang |
+dây chuyền | vòng cổ | Thời trang |
+bông tai | khuyên tai, hoa tai | Thời trang |
+nhẫn | | Thời trang |
+kẹp tóc | cột tóc, băng đô | Thời trang |
+tất | vớ, tất chân | Thời trang |
+khăn choàng | khăn quàng cổ | Thời trang |
+# --- Gia dụng, nhà bếp
+nồi chiên không dầu | nồi chiên, chiên không dầu | Gia dụng | oven, microwave
+nồi cơm điện | nồi cơm | Gia dụng |
+nồi áp suất | nồi áp suất điện | Gia dụng |
+nồi lẩu điện | nồi lẩu, nồi điện mini | Gia dụng |
+bộ nồi | nồi inox, nồi | Gia dụng |
+chảo chống dính | chảo | Gia dụng |
+bếp từ | bếp điện từ | Gia dụng |
+bếp ga | bếp gas | Gia dụng |
+bếp nướng điện | bếp nướng, vỉ nướng | Gia dụng |
+lò vi sóng | | Gia dụng | microwave
+lò nướng | | Gia dụng | oven
+máy xay sinh tố | máy xay, xay sinh tố | Gia dụng |
+máy ép chậm | máy ép trái cây, máy ép | Gia dụng |
+máy xay thịt | | Gia dụng |
+máy làm sữa hạt | sữa hạt, máy nấu sữa hạt | Gia dụng |
+máy pha cà phê | | Gia dụng |
+ấm siêu tốc | ấm đun nước, ấm điện | Gia dụng |
+bình giữ nhiệt | ly giữ nhiệt, cốc giữ nhiệt | Gia dụng | bottle, cup
+bình nước | chai nước | Gia dụng | bottle
+hộp đựng thực phẩm | hộp cơm, hộp thủy tinh, hộp nhựa | Gia dụng | bowl
+bộ dao | dao nhà bếp, dao thái, dao inox | Gia dụng | knife
+thớt | thớt gỗ | Gia dụng |
+kéo cắt | kéo nhà bếp | Gia dụng | scissors
+bộ bát đĩa | bát đĩa, chén đĩa, tô chén | Gia dụng | bowl
+cốc sứ | ly sứ, ly thủy tinh, cốc thủy tinh | Gia dụng | cup, wine_glass
+đũa | muỗng đũa, thìa đũa | Gia dụng | spoon, fork
+máy hút bụi | hút bụi, máy hút bụi cầm tay | Gia dụng |
+robot hút bụi | robot lau nhà, rô bốt hút bụi | Gia dụng |
+cây lau nhà | lau nhà, chổi lau nhà, bộ lau nhà | Gia dụng |
+máy lọc không khí | lọc không khí | Gia dụng |
+máy lọc nước | lọc nước | Gia dụng |
+máy tạo ẩm | phun sương | Gia dụng |
+máy hút ẩm | | Gia dụng |
+máy giặt | | Gia dụng |
+máy sưởi | quạt sưởi | Gia dụng |
+quạt mini | quạt cầm tay, quạt để bàn | Gia dụng |
+quạt điện | quạt đứng, quạt hơi nước, quạt điều hòa, quạt | Gia dụng |
+bàn ủi hơi nước | bàn là hơi nước, bàn ủi, bàn là | Gia dụng |
+nước giặt | bột giặt, viên giặt | Gia dụng | bottle
+nước xả vải | xả vải | Gia dụng | bottle
+nước rửa chén | nước rửa bát, rửa chén | Gia dụng | bottle
+nước lau sàn | lau sàn | Gia dụng | bottle
+nước tẩy bồn cầu | tẩy bồn cầu, viên thả bồn cầu | Gia dụng | bottle
+túi rác | bao rác | Gia dụng |
+kệ để đồ | kệ, giá để đồ, kệ gia vị | Gia dụng |
+tủ nhựa | tủ quần áo | Gia dụng |
+móc treo | móc quần áo, móc dán tường | Gia dụng |
+chăn ga gối | ga giường, chăn ga, ga gối, drap | Gia dụng | bed
+chăn mền | chăn lông, mền, chăn | Gia dụng | bed
+gối ngủ | gối cao su non, gối ôm | Gia dụng |
+nệm | đệm | Gia dụng | bed
+thảm | thảm chùi chân, thảm trải sàn | Gia dụng |
+rèm cửa | màn cửa | Gia dụng |
+đèn ngủ | đèn led, đèn bàn, đèn học | Gia dụng |
+ô che mưa | ô gấp, dù che mưa, dù gấp | Gia dụng | umbrella
+ổ cắm điện | ổ cắm | Gia dụng |
+tinh dầu | nến thơm, sáp thơm | Gia dụng | bottle
+bộ tua vít | máy khoan, bộ dụng cụ sửa chữa | Gia dụng |
+# --- Điện tử
+tai nghe | tai nghe bluetooth, tai nghe không dây, airpods | Điện tử |
+loa bluetooth | loa, loa kéo, loa mini | Điện tử |
+sạc dự phòng | pin dự phòng, cục sạc dự phòng | Điện tử |
+củ sạc | sạc nhanh, bộ sạc, cục sạc | Điện tử |
+cáp sạc | dây sạc | Điện tử |
+ốp lưng | ốp điện thoại, ốp | Điện tử | cell_phone
+kính cường lực | dán cường lực, cường lực | Điện tử | cell_phone
+điện thoại | iphone, samsung galaxy | Điện tử | cell_phone
+máy tính bảng | ipad, tablet | Điện tử | laptop
+laptop | máy tính xách tay | Điện tử | laptop
+bàn phím | bàn phím cơ | Điện tử | keyboard
+chuột không dây | chuột máy tính, chuột gaming | Điện tử | mouse
+camera an ninh | camera wifi, camera giám sát, camera | Điện tử |
+gậy chụp hình | gậy selfie, tripod, giá đỡ điện thoại | Điện tử |
+đèn livestream | đèn ring | Điện tử |
+máy chiếu | máy chiếu mini | Điện tử |
+tivi | ti vi, smart tivi | Điện tử | tv
+micro | mic thu âm, micro không dây | Điện tử |
+# --- Thực phẩm, sức khỏe
+cà phê | cafe, cà phê hòa tan | Thực phẩm | cup
+trà | trà sữa, trà hoa cúc, trà thảo mộc, trà giảm cân | Thực phẩm | cup
+bánh tráng | | Thực phẩm |
+bánh quy | bánh ngọt, bánh mì | Thực phẩm | cake
+bánh trung thu | | Thực phẩm |
+hạt điều | hạt dinh dưỡng, hạt macca, mắc ca, hạnh nhân | Thực phẩm |
+khô gà | khô bò, khô mực, khô heo | Thực phẩm |
+mì gói | mì tôm, mì cay, mì ly | Thực phẩm |
+nước mắm | | Thực phẩm | bottle
+dầu ăn | dầu oliu, dầu ô liu | Thực phẩm | bottle
+gia vị | sốt ướp, nước sốt, muối tôm | Thực phẩm |
+mật ong | | Thực phẩm | bottle
+trái cây sấy | hoa quả sấy, mít sấy | Thực phẩm |
+sữa bột | sữa công thức | Thực phẩm |
+sữa tươi | sữa chua | Thực phẩm | bottle
+ngũ cốc | yến mạch, granola | Thực phẩm |
+yến sào | tổ yến, nước yến | Thực phẩm |
+collagen | nước uống collagen | Sức khỏe | bottle
+vitamin | vitamin c, viên uống, viên sủi | Sức khỏe | bottle
+whey protein | whey, sữa tăng cơ | Sức khỏe |
+viên uống giảm cân | giảm cân | Sức khỏe | bottle
+dầu gió | cao dán, dầu nóng | Sức khỏe | bottle
+omega 3 | dầu cá | Sức khỏe | bottle
+men vi sinh | | Sức khỏe |
+máy đo huyết áp | đo huyết áp | Sức khỏe |
+# --- Mẹ và bé, thú cưng, khác
+tã bỉm | bỉm, tã, tã dán, tã quần | Mẹ và bé |
+bình sữa | | Mẹ và bé | bottle
+xe đẩy | xe đẩy em bé | Mẹ và bé |
+ghế ăn dặm | ăn dặm | Mẹ và bé | chair
+đồ chơi | đồ chơi trẻ em, lego, xếp hình | Mẹ và bé | teddy_bear
+gấu bông | thú bông | Mẹ và bé | teddy_bear
+sách | truyện tranh | Khác | book
+sổ tay | vở, bút bi, bút | Khác | book
+thức ăn cho mèo | hạt cho mèo, pate mèo | Thú cưng | cat
+thức ăn cho chó | hạt cho chó | Thú cưng | dog
+cát vệ sinh | cát mèo | Thú cưng | cat
+thảm yoga | thảm tập | Thể thao | sports_ball
+tạ tay | tạ, dây kháng lực, dụng cụ tập gym | Thể thao | sports_ball
+vợt cầu lông | vợt pickleball | Thể thao | tennis_racket
+lều cắm trại | bàn ghế xếp | Thể thao |
+chậu cây | cây cảnh, hạt giống | Khác | potted_plant
+nước rửa xe | camera hành trình, bơm lốp | Ô tô xe máy | car
