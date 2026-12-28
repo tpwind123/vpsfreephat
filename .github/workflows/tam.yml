@@ -1,0 +1,27 @@
+name: Tam
+on: { push: { branches: ["claude/**"], paths: [".github/workflows/tam.yml"] } }
+permissions: { contents: read, actions: read }
+jobs:
+  ui:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: pnpm/action-setup@v6
+        with: { version: 10 }
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: cd desktop && pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with: { name: bo-cai-windows, path: tai-ve, run-id: 52223899609, github-token: "${{ github.token }}" }
+      - name: Video
+        shell: bash
+        run: |
+          python scripts/fetch_ffmpeg.py; export PATH="$PWD/desktop/src-tauri/resources/ffmpeg:$PATH"
+          pip install -q piper-tts==1.9.2 pillow==13.0.0 numpy; mkdir -p "$RUNNER_TEMP/tts"
+          for f in vi_VN-vais1000-medium.onnx vi_VN-vais1000-medium.onnx.json; do curl -sSfL -o "$RUNNER_TEMP/tts/$f" "https://huggingface.co/rhasspy/piper-voices/resolve/main/vi/vi_VN/vais1000/medium/$f"; done
+          PYTHONUTF8=1 python scripts/make_test_video.py --voice "$RUNNER_TEMP/tts/vi_VN-vais1000-medium.onnx" --face scripts/data/chan_dung_nasa.jpg --out tai-ve/live2.mp4
+      - shell: pwsh
+        run: ./scripts/windows_ui_test.ps1 -Setup (Get-ChildItem tai-ve/*setup.exe)[0].FullName -Video (Resolve-Path tai-ve/live2.mp4)

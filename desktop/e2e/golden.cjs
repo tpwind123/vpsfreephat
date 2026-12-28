@@ -139,6 +139,7 @@ const ok = (name, cond, extra = "") => { if (!cond) throw new Error(`KHÔNG Đ�
     console.log(`\nĐẠT ${passed.length}/${passed.length} bước giao diện`);
   } catch (e) {
     console.error(String(e.message ?? e).split("\n").slice(0, 12).join("\n"));
+    console.error("Màn hình lúc lỗi:\n" + await page.locator("body").innerText().catch(() => "(không đọc được)"));
     if (errors.length) console.error("Lỗi console:", errors.join(" | "));
     if (shots) await page.screenshot({ path: `${shots}/LOI.png` }).catch(() => {});
     process.exitCode = 1;

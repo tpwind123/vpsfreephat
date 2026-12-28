@@ -83,6 +83,11 @@ jobs:
           backend/.venv/Scripts/python scripts/acceptance.py "$RUNNER_TEMP/live.mp4" --truth "$RUNNER_TEMP/live.truth.json" \
             --home "$RUNNER_TEMP/Dữ liệu thử" --exe desktop/src-tauri/resources/backend/aivc-backend.exe \
             --models whisper-small,yolox-s,siglip2-vision --kill-test --report bao-cao-windows.json
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: bao-cao-nghiem-thu, path: bao-cao-windows.json }
+      - uses: actions/upload-artifact@v7
+        with: { name: video-thu, path: "${{ runner.temp }}/live2.mp4", compression-level: 0 }
       - name: Tạo bộ cài
         run: |
           cd desktop && pnpm install --frozen-lockfile && pnpm tauri build --ci
@@ -93,37 +98,23 @@ jobs:
           path: desktop/src-tauri/target/release/bundle/nsis/*.exe
           if-no-files-found: error
           compression-level: 0
-      - name: Cài đặt và chạy app thật
+
+  ui:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - uses: pnpm/action-setup@v6
+        with: { version: 10 }
+      - run: cd desktop && pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v8
+        with: { path: tai-ve, merge-multiple: true }
+      - name: Cài bộ cài và đi hết luồng trong app thật
         shell: pwsh
-        env:
-          WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: --remote-debugging-port=9222 --autoplay-policy=no-user-gesture-required
-        run: |
-          $setup = Get-ChildItem desktop/src-tauri/target/release/bundle/nsis/*.exe | Select-Object -First 1
-          Start-Process $setup.FullName -ArgumentList '/S' -Wait
-          $dir = "$env:LOCALAPPDATA\AI Affiliate Video Cutter"
-          if (-not (Test-Path $dir)) { throw "Không thấy thư mục cài đặt $dir" }
-          $exe = Get-ChildItem "$dir\*.exe" | Where-Object Name -NotLike 'unins*' | Select-Object -First 1
-          # bỏ ffmpeg của runner khỏi PATH: app phải dùng bản đi kèm
-          $env:PATH = ($env:PATH -split ';' | Where-Object { $_ -notlike '*ffmpeg*' }) -join ';'
-          $app = Start-Process $exe.FullName -PassThru
-          for ($i = 0; $i -lt 60; $i++) { try { Invoke-RestMethod http://127.0.0.1:9222/json/version | Out-Null; break } catch { Start-Sleep 1 } }
-          cd desktop
-          node e2e/golden.cjs --cdp http://127.0.0.1:9222 --video "$env:RUNNER_TEMP\live2.mp4" --install 1 --timeout 1500 --shots ../anh-chup
-          $code = $LASTEXITCODE
-          Get-Process aivc-backend -ErrorAction SilentlyContinue | ForEach-Object { "backend đang chạy: $($_.Id), $([int]($_.WorkingSet64/1MB)) MB" }
-          Stop-Process -Id $app.Id -Force -ErrorAction SilentlyContinue
-          Start-Sleep 8
-          $left = @(Get-Process aivc-backend -ErrorAction SilentlyContinue)
-          if ($left.Count) { Write-Output "Còn $($left.Count) tiến trình backend sau khi app tắt đột ngột"; $code = 1 } else { Write-Output "✓ Backend tự tắt khi app bị tắt đột ngột" }
-          if ($code) { Get-Content "$env:LOCALAPPDATA\AIAffiliateCutter\logs\backend.log" -Tail 60 -ErrorAction SilentlyContinue }
-          Start-Process "$dir\uninstall.exe" -ArgumentList '/S' -Wait; Start-Sleep 5
-          if (Test-Path "$dir\backend\aivc-backend.exe") { Write-Output 'Gỡ cài đặt còn sót backend'; $code = 1 } else { Write-Output '✓ Gỡ cài đặt sạch' }
-          if (-not (Test-Path "$env:LOCALAPPDATA\AIAffiliateCutter\db\app.db")) { Write-Output 'Gỡ cài đặt làm mất dữ liệu người dùng'; $code = 1 } else { Write-Output '✓ Gỡ cài đặt giữ dữ liệu người dùng' }
-          exit $code
+        run: ./scripts/windows_ui_test.ps1 -Setup (Get-ChildItem tai-ve/*setup.exe)[0].FullName -Video (Resolve-Path tai-ve/live2.mp4)
       - uses: actions/upload-artifact@v7
         if: always()
-        with:
-          name: ket-qua-nghiem-thu
-          path: |
-            bao-cao-windows.json
-            anh-chup/
+        with: { name: anh-chup-giao-dien, path: anh-chup/ }
