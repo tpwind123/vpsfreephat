@@ -94,7 +94,10 @@ def ffprobe(path: str) -> dict:
     return json.loads(r.stdout)
 
 
-MATCH = {"sunscreen": "chống nắng", "airfryer": "nồi chiên", "tshirt": "áo thun", "headphone": "tai nghe"}
+MATCH = {
+    "sunscreen": "chống nắng", "airfryer": "nồi chiên", "tshirt": "áo thun", "headphone": "tai nghe",
+    "lipstick": "son", "bottle": "bình giữ nhiệt", "hairdryer": "máy sấy", "fishsauce": "nước mắm",
+}
 
 
 def main() -> int:

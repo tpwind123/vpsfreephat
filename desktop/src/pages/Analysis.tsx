@@ -33,7 +33,7 @@ export function Analysis() {
       note={<Meta items={[p.duration > 0 && length(p.duration), v && `${v.width}×${v.height}`, v && `${v.fps.toFixed(0)} khung hình/giây`, p.source_size > 0 && bytes(p.source_size)]} />}
       actions={<><ProjectPicker />
         {!!p.source_path && <Button icon={p.clips ? RotateCw : Play} variant={p.clips ? "plain" : "primary"} disabled={busy || !ready || !p.source_exists} busy={analyze.isPending} onClick={() => analyze.mutate(null)}>{p.clips ? "Phân tích lại" : "Phân tích"}</Button>}
-        {p.clips > 0 && <Button variant="primary" icon={ChevronRight} onClick={() => nav("/clips")}>Duyệt {p.clips} clip</Button>}</>}>
+        {p.clips > 0 && !busy && <Button variant="primary" icon={ChevronRight} onClick={() => nav("/clips")}>Duyệt {p.clips} clip</Button>}</>}>
       <ModelGate />
       <div className="space-y-5">
         {!!p.source_path && !p.source_exists && (

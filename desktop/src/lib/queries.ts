@@ -49,6 +49,8 @@ export function useJobEvents() {
   const qc = useQueryClient();
   const { data } = useJobs();
   const seen = useRef<Map<string, string> | null>(null);
+  const step = data?.find((j) => j.kind === "analyze" && j.status === "running");
+  useEffect(() => { if (step) for (const k of ["project", "products", "segments", "clips"]) void qc.invalidateQueries({ queryKey: [k, step.project_id] }); }, [step?.id, step?.stage, step?.project_id, qc]);
   useEffect(() => {
     if (!data) return;
     const prev = seen.current;

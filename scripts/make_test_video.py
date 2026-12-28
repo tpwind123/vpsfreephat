@@ -81,7 +81,11 @@ COLORS = {"sunscreen": (244, 166, 40), "airfryer": (45, 48, 56), "tshirt": (235,
 
 
 def draw_product(d: ImageDraw.ImageDraw, kind, x, y):
-    c = COLORS[kind]
+    if kind is None:
+        return
+    # Kịch bản ngoài dùng mã lạ: chọn hình và màu cố định theo mã.
+    c = COLORS.get(kind) or tuple(60 + b % 170 for b in kind.encode()[:3])
+    kind = kind if kind in COLORS else ["sunscreen", "airfryer", "tshirt", "headphone"][sum(kind.encode()) % 4]
     if kind == "sunscreen":
         d.rounded_rectangle((x - 32, y - 85, x + 32, y + 85), 14, fill=c)
         d.rectangle((x - 22, y - 112, x + 22, y - 85), fill=(250, 250, 250))
@@ -105,6 +109,7 @@ def main() -> None:
     ap.add_argument("--face")
     ap.add_argument("--repeat", type=int, default=1, help="lặp kịch bản để tạo video dài")
     ap.add_argument("--products", type=int, default=0, help="chỉ lấy N khối đầu (video ngắn cho CI)")
+    ap.add_argument("--script", help="kịch bản JSON khác: [[mã sản phẩm|null, [chữ 1, chữ 2]|null, [câu…]], …]")
     ap.add_argument("--gop", type=float, default=2.0)
     a = ap.parse_args()
     from piper import PiperVoice, SynthesisConfig
@@ -113,7 +118,8 @@ def main() -> None:
     voice = PiperVoice.load(a.voice)
     sr = voice.config.sample_rate
     out = Path(a.out)
-    script = SCRIPT[: a.products] if a.products else SCRIPT
+    script = json.loads(Path(a.script).read_text('utf-8')) if a.script else SCRIPT
+    script = script[: a.products] if a.products else script
     base, t, truth, blocks = [], 0.0, [], []
     for kind, title, lines in script:
         b0 = t

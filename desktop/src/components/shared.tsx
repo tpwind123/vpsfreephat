@@ -10,10 +10,12 @@ import { useUI } from "../lib/store";
 import type { Clip, ExportRow, Job, ModelInfo, Settings } from "../lib/types";
 import { Badge, Button, Confirm, Field, IconButton, Modal, Notice, Progress, Toggle } from "./ui";
 
-export const Thumb = ({ pid, t, className = "", alt = "" }: { pid: string; t: number; className?: string; alt?: string }) => {
+export const Thumb = ({ pid, t, className = "", alt = "", center = 0.5 }: { pid: string; t: number; className?: string; alt?: string; center?: number }) => {
   const [bad, setBad] = useState(false);
+  // object-position tính theo phần thừa nên phải đổi từ tâm khung sang tỉ lệ này (ảnh ngang, ô 9:16).
+  const focus = Math.min(1, Math.max(0, (center - 0.158) / 0.684));
   return bad ? <div className={`bg-raised ${className}`} /> :
-    <img src={media(`frame/${pid}`, { t: Math.round(t) })} alt={alt} loading="lazy" onError={() => setBad(true)} className={`bg-raised object-cover ${className}`} />;
+    <img src={media(`frame/${pid}`, { t: Math.round(t) })} alt={alt} loading="lazy" onError={() => setBad(true)} style={{ objectPosition: `${focus * 100}% 50%` }} className={`bg-raised object-cover ${className}`} />;
 };
 
 /** Dự án đang xem, dùng chung cho các màn Phân tích, Clip, Xuất. */
@@ -27,7 +29,7 @@ export function ProjectPicker() {
   const { id, projects, setProject } = useCurrentProject();
   if (projects.length < 2) return null;
   return (
-    <select aria-label="Chọn dự án" className="field max-w-72" value={id ?? ""} onChange={(e) => setProject(e.target.value)}>
+    <select aria-label="Chọn dự án" className="field !w-60" value={id ?? ""} onChange={(e) => setProject(e.target.value)}>
       {projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
     </select>
   );
@@ -115,7 +117,7 @@ export function JobCard({ job, showProject = true }: { job: Job; showProject?: b
       </div>
       {active && <Progress value={job.progress} label={job.title} tone={job.status === "paused" ? "muted" : "accent"} />}
       <div className="flex flex-wrap justify-between gap-x-4 text-[13px] text-muted">
-        <span>{active ? (job.message || (job.status === "queued" ? "Chờ tác vụ trước xong" : "Đang chuẩn bị")) : showProject && job.project_name ? job.project_name : when(job.finished_at ?? job.created_at)}</span>
+        <span>{active ? (job.message || (job.status === "queued" ? "Chờ tác vụ trước xong" : "Đang chuẩn bị")) : [showProject && job.project_name, when(job.finished_at ?? job.created_at)].filter(Boolean).join(" · ")}</span>
         {active && <span className="tabular-nums">{Math.round(job.progress * 100)}%{job.status === "running" && eta(job.started_at, job.progress) ? ` · ${eta(job.started_at, job.progress)}` : ""}</span>}
       </div>
       {job.degrade > 0 && active && <p className="text-[13px] text-warn">Máy thiếu bộ nhớ nên đã tự chuyển sang chế độ nhẹ hơn (lần {job.degrade}).</p>}

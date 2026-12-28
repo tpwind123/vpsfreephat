@@ -35,6 +35,7 @@ aivc = ["assets/**/*", "data/*", "migrations/*.mako"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 markers = ["ai: cần model AI đã tải", "slow: chạy lâu"]
 
 [tool.ruff]

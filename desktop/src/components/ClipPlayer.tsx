@@ -7,6 +7,8 @@ import { isActive, useAct, useJobs } from "../lib/queries";
 import type { Clip, ProjectDetail } from "../lib/types";
 import { Button, IconButton, Notice, Progress } from "./ui";
 
+/** Bộ dựng phụ đề tính cỡ chữ theo chiều cao dòng (winAscent + winDescent của Be Vietnam Pro). */
+const ASS_LINE = 1.526;
 export interface PlayerHandle { seek: (t: number, play?: boolean) => void; time: () => number }
 
 /** Phát ngay từ video gốc, phủ khung cắt và phụ đề lên trên: sửa gì thấy liền, không phải chờ dựng. */
@@ -70,6 +72,8 @@ export function ClipPlayer({ clip, project, onTime, ref, maxHeight = "70vh" }: {
   const cue = clip.cues?.find((c) => rel >= c.start && rel < c.end);
   const fit = clip.crop.mode === "fit";
   const box = place(srcRatio, ratio, cropCenter(clip.crop, rel));
+  const wide = ratio > 1;
+  const unit = (100 / 1920) * (wide ? 1.45 : 1); // cùng quy tắc cỡ chữ với to_ass() ở backend
   const toggle = () => {
     const el = video.current;
     if (!el) return;
@@ -84,9 +88,9 @@ export function ClipPlayer({ clip, project, onTime, ref, maxHeight = "70vh" }: {
           onLoadedMetadata={() => seek(clip.start)} onSeeked={() => setReady(true)} onClick={toggle}
           className="absolute max-w-none" style={fit ? { width: "100%", height: "100%", objectFit: "contain" } : { ...box, objectFit: "fill" }} />
         {cue && style.enabled && project.effective_settings.export.burn_subtitles && (
-          <p className="pointer-events-none absolute inset-x-[4%] text-center leading-[1.265] font-bold whitespace-pre-line"
-            style={{ bottom: `${(style.margin_v / 1920) * 100}cqh`, fontSize: `${(style.size / 1.265 / 1920) * 100}cqh`, color: style.color, paintOrder: "stroke fill",
-              WebkitTextStroke: `${((style.outline * 2) / 1920) * 100}cqh ${style.outline_color}` }}>
+          <p className="pointer-events-none absolute inset-x-[6%] text-center font-bold whitespace-pre-line"
+            style={{ bottom: `${((style.margin_v * (wide ? 0.5 : 1)) / 1920) * 100}cqh`, fontSize: `${(style.size / ASS_LINE) * unit}cqh`, lineHeight: ASS_LINE, color: style.color,
+              paintOrder: "stroke fill", WebkitTextStroke: `${style.outline * 2 * unit}cqh ${style.outline_color}` }}>
             {style.uppercase ? cue.text.toLocaleUpperCase("vi") : cue.text}
           </p>
         )}

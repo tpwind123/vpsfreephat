@@ -166,7 +166,7 @@ export function Toasts() {
   const { items, close } = useToasts();
   return (
     <div aria-live="polite" popover="manual" ref={(el) => { if (el && items.length) { el.hidePopover?.(); el.showPopover?.(); } }}
-      className="fixed inset-auto right-5 bottom-5 m-0 w-96 flex-col gap-2 border-0 bg-transparent p-0 [&:popover-open]:flex">
+      className="fixed inset-auto top-4 left-1/2 m-0 w-96 -translate-x-1/2 flex-col gap-2 border-0 bg-transparent p-0 [&:popover-open]:flex">
       {items.map((t) => (
         <div key={t.id} role={t.kind === "bad" ? "alert" : "status"} className={`card flex items-start gap-3 border-l-4 py-3 pr-2 pl-4 text-ink shadow-xl ${t.kind === "bad" ? "border-l-bad" : t.kind === "ok" ? "border-l-ok" : "border-l-info"}`}>
           <div className="min-w-0 flex-1 break-words">

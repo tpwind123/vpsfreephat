@@ -8,7 +8,7 @@ from aivc import config, db
 @pytest.fixture()
 def home(tmp_path, monkeypatch):
     # Thư mục có dấu và khoảng trắng: tình huống thường gặp nhất trên máy Windows tiếng Việt.
-    h = tmp_path / "Dữ liệu của tôi"
+    h = tmp_path / "Dữ liệu 100% của tôi"
     monkeypatch.setenv("AIVC_HOME", str(h))
     db.dispose()
     p = config.reset_paths(h)

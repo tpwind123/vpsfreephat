@@ -5,6 +5,7 @@ import { ClipPlayer } from "../components/ClipPlayer";
 import { ExportDialog, ProjectPicker, Thumb, useCurrentProject } from "../components/shared";
 import { Badge, Button, Empty, IconButton, Loading, Modal, Page, Segmented } from "../components/ui";
 import { post } from "../lib/api";
+import { cropCenter } from "../lib/crop";
 import { clock, productColor } from "../lib/format";
 import { CLIP_STATUS, SCORE_PARTS } from "../lib/labels";
 import { useAct, useClip, useClips, useProducts, useProject } from "../lib/queries";
@@ -99,7 +100,7 @@ function ClipCard({ c, pid, picked, onPick, onView, onMark }: { c: Clip; pid: st
   return (
     <li className={`card flex gap-3 p-3 ${picked ? "border-accent" : ""}`}>
       <button type="button" onClick={onView} aria-label={`Xem ${c.title}`} className="group relative h-40 w-22.5 shrink-0 overflow-hidden rounded-md">
-        <Thumb pid={pid} t={c.start + 1} className="h-full w-full" />
+        <Thumb pid={pid} t={c.start + 1} center={cropCenter(c.crop, 1)} className="h-full w-full" />
         <span className="absolute inset-0 flex items-center justify-center bg-black/25 opacity-0 transition group-hover:opacity-100 group-focus-visible:opacity-100"><Play className="fill-white text-white" size={26} aria-hidden /></span>
         <span className="absolute right-1 bottom-1 rounded bg-black/75 px-1 text-xs text-white tabular-nums">{clock(c.end - c.start)}</span>
       </button>

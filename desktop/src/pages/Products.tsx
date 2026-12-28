@@ -21,7 +21,7 @@ export function Products() {
   return (
     <Page title="Thư viện sản phẩm" note="Danh sách sản phẩm bạn hay bán. Chọn chúng khi nhập video để AI nhận diện đúng tên."
       actions={<><Button icon={ClipboardPaste} onClick={() => setPaste(true)}>Dán danh sách</Button><Button variant="primary" icon={Plus} onClick={() => setEdit(BLANK)}>Thêm sản phẩm</Button></>}>
-      {!data.length ? <Empty icon={ShoppingBag} title="Chưa có sản phẩm" action={<Button icon={ClipboardPaste} onClick={() => setPaste(true)}>Dán danh sách từ Excel</Button>}>Không bắt buộc, nhưng có tên sản phẩm trước thì kết quả chính xác hơn rõ rệt.</Empty> : (
+      {!data.length ? <Empty icon={ShoppingBag} title="Chưa có sản phẩm" action={<Button icon={ClipboardPaste} onClick={() => setPaste(true)}>Dán danh sách từ Excel</Button>}>Không bắt buộc. Có danh sách này, AI ghi đúng tên sản phẩm bạn dùng thay vì tự đặt.</Empty> : (
         <>
           <div className="relative mb-4 max-w-sm"><Search size={16} className="absolute top-2.5 left-3 text-muted" aria-hidden /><input className="field pl-9" aria-label="Tìm sản phẩm" placeholder="Tìm theo tên hoặc tên gọi khác" value={q} onChange={(e) => setQ(e.target.value)} /></div>
           <div className="card overflow-hidden">

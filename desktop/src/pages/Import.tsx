@@ -5,7 +5,7 @@ import { ModelGate, useSpeechModel } from "../components/shared";
 import { Button, Field, IconButton, Notice, NumberInput, Page, Section, Segmented, Toggle } from "../components/ui";
 import { post } from "../lib/api";
 import { inApp, pickVideos } from "../lib/native";
-import { useAct, useCatalog, useSettings } from "../lib/queries";
+import { client, useAct, useCatalog, useSettings } from "../lib/queries";
 import { notify, showError, useUI } from "../lib/store";
 
 const PRESET = { short: [10, 20, 30], medium: [15, 35, 60], long: [30, 60, 90] } as const;
@@ -39,6 +39,7 @@ export function Import() {
   const a = st.analysis;
   const current: Length = size ?? ((Object.keys(PRESET) as (keyof typeof PRESET)[]).find((k) => PRESET[k][0] === a.clip_min && PRESET[k][2] === a.clip_max) ?? "custom");
 
+  const refresh = () => Promise.all([["projects"], ["jobs"], ["catalog"]].map((queryKey) => client.invalidateQueries({ queryKey })));
   const submit = async () => {
     setBusy(true);
     try {
@@ -53,6 +54,7 @@ export function Import() {
       const body = { settings: { analysis: { clip_min: lo, clip_target: target, clip_max: hi, clips_per_product: count ?? a.clips_per_product } }, catalog_ids: ids };
       if (from === "url") {
         const r = await post<{ id: string }>("/api/projects/from-url", { url, rights_confirmed: rights, ...body });
+        await refresh();
         setProject(r.id);
         nav("/analysis");
         return;
@@ -67,6 +69,7 @@ export function Import() {
       }
       setFiles(left);
       if (first) {
+        await refresh();
         setProject(first);
         notify(ready ? "Đã bắt đầu phân tích." : "Đã nhập video. Tải model giọng nói rồi bấm Phân tích.");
         if (!left.length) nav("/analysis");

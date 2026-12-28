@@ -61,8 +61,8 @@ def _alembic_config():
     from alembic.config import Config
 
     cfg = Config()
-    cfg.set_main_option("script_location", str(Path(__file__).resolve().parent / "migrations"))
-    cfg.set_main_option("sqlalchemy.url", f"sqlite:///{paths().db_file.as_posix()}")
+    cfg.set_main_option("script_location", str(Path(__file__).resolve().parent / "migrations").replace("%", "%%"))
+    cfg.set_main_option("sqlalchemy.url", f"sqlite:///{paths().db_file.as_posix()}".replace("%", "%%"))
     return cfg
 
 
