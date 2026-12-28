@@ -66,7 +66,23 @@ Sản phẩm AI chưa chắc được gắn nhãn *Cần kiểm tra*: 1/3 món t
 
 ## Video dài
 
-Đang đo với video 2 giờ 29 phút, chưa có kết quả cuối. RAM cao nhất tính đến bước nhận giọng nói: 0,39 GB.
+Video 2 giờ 29 phút, ghép từ bốn video A–D lặp lại 22 lần (16 sản phẩm), chạy trên máy Linux 4 nhân không GPU. Trong lúc đo, máy có chạy thêm vài bộ test nên thời gian có thể hơi dài hơn thực tế.
+
+| | |
+|---|---|
+| Thời gian phân tích | 67 phút (nhanh gấp 2,2 lần thời lượng video); riêng nhận giọng nói 50 phút |
+| RAM cao nhất, tính cả backend và tiến trình AI | 1,86 GB (ở bước so sánh hình ảnh; các bước khác dưới 0,4 GB) |
+| API trong lúc phân tích | Trung bình 47 ms, chậm nhất 130 ms |
+| Dữ liệu trung gian | 385 MB, phần lớn là âm thanh đã tách |
+| Xuất 10 clip (tổng 173 giây) | 54 giây |
+| Sản phẩm tìm được | 16/16, không thừa |
+| Đúng sản phẩm theo thời lượng | 90,0 %; gán nhầm sang sản phẩm khác 1,4 % |
+| Đoạn không bán hàng được nhận ra đúng | 69,6 %; phần còn lại bị gộp vào sản phẩm liền kề |
+| Đoạn cần kiểm tra | 241/392 |
+
+Ba dòng nhận diện là kết quả chạy lại riêng bước phân đoạn bằng code hiện tại trên dữ liệu của phép đo này. Phép đo khởi động trước lần sửa cuối nên ban đầu dư một sản phẩm sai ("Hộp 60 viên").
+
+Video này chỉ dùng để đo tốc độ, bộ nhớ và độ ổn định. Một sản phẩm quay lại 22 lần, mỗi lần khoảng 20 giây, không giống livestream thật; đó cũng là một lý do có nhiều đoạn cần kiểm tra.
 
 ## Test tự động
 

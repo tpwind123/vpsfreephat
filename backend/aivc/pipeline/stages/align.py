@@ -61,4 +61,4 @@ def run(ctx: ProjectCtx, report):
     return {"units": len(units)}
 
 
-STAGE = Stage("align", "Khớp lời nói với hình ảnh", run, version=2, deps=("transcribe", "scenes", "tracking"), weight=0.5)
+STAGE = Stage("align", "Khớp lời nói với hình ảnh", run, version=3, deps=("transcribe", "scenes", "tracking"), weight=0.5)

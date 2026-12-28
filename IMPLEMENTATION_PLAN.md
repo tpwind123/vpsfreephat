@@ -62,6 +62,6 @@ docs/TEST_REPORT.md      báo cáo kiểm thử
 | 3 | Xong | `test_render_pipeline.py`, nghiệm thu mục 7–11 |
 | 4 | Xong | `desktop/e2e/golden.cjs` |
 | 5 | Xong | Job `ui` của workflow Windows: cài, chạy hết luồng, gỡ |
-| 6 | **Còn một phần** | Đã có báo cáo; đang đo video dài. Còn thiếu: livestream thật, máy có GPU |
+| 6 | **Còn một phần** | Đã có báo cáo và số đo video dài. Còn thiếu: livestream thật, máy có GPU |
 
 Chi tiết và giới hạn: [docs/TEST_REPORT.md](docs/TEST_REPORT.md).
