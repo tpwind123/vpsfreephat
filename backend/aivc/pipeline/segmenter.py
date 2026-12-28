@@ -136,6 +136,8 @@ def priced_banners(texts: list[dict]) -> set[int]:
 
 def banner_names(texts: list[dict], known: Matcher) -> list[str]:
     """Tên lạ trên banner đi kèm giá: chưa có trong từ điển nhưng gần như chắc chắn là sản phẩm đang bán."""
+    # Banner đã có tên hàng nhận ra được thì dòng phụ ("Hộp 60 viên") không phải sản phẩm khác.
+    named = {t for g in texts if g["presence"] < 0.35 and known.find(tokens(g["text"]), allow_bare=True) for t in g["times"]}
     out: list[str] = []
     for i in sorted(priced_banners(texts)):
         g = texts[i]
@@ -143,7 +145,7 @@ def banner_names(texts: list[dict], known: Matcher) -> list[str]:
         tk = tokens(name)
         if len(g["times"]) < 3 or not 2 <= len(tk) <= 8 or sum(c.isalpha() for c in name) < 6:
             continue
-        if known.find(tokens(g["text"]), allow_bare=True):
+        if sum(t in named for t in g["times"]) >= 0.5 * len(g["times"]):
             continue
         if all(similar(fold(name), fold(x)) < 0.7 for x in out):
             out.append(name)
@@ -226,6 +228,11 @@ class Segmenter:
                 if key not in cands:
                     cands[key] = Candidate(key, t.name, "lexicon", t.category, t.coco, query=t.name)
         for name in discover(self.u, m):
+            # "áo thung" là "áo thun" nghe nhầm: gộp vào từ điển thay vì tạo sản phẩm mới.
+            near = m.find_supported(tokens(name), {k for k in cands if k.startswith("L:")}, set())
+            if near and near[0].start == 0:
+                m.add(name, near[0].key, 0.9)
+                continue
             key = f"D:{fold(name)}"
             if key not in cands:
                 cands[key] = Candidate(key, name[:1].upper() + name[1:], "discovered", query=name)

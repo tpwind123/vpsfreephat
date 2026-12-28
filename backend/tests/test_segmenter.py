@@ -133,3 +133,8 @@ def test_unknown_product_on_priced_banner_is_flagged_for_review():
     res = Segmenter(units(lines + FRYER, texts={i: [0, 1] for i in range(5)}), texts).run()
     assert names(res) == ["Bộ Kit Zenbo X1", "Nồi chiên không dầu"]
     assert res.segments[0]["needs_review"]
+
+
+def test_misheard_name_uses_lexicon_name():
+    lines = ["Tiếp theo là áo thung cho cả nhà.", "Áo thung này vải mát lắm.", "Áo thung giá 99 nghìn.", "Mua áo thung nha.", "Mặc đi làm rất hợp."]
+    assert names(Segmenter(units(FRYER + lines), []).run()) == ["Nồi chiên không dầu", "Áo thun"]
