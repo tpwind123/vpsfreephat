@@ -54,3 +54,10 @@ def test_one_misheard_syllable_in_long_phrase():
     assert keys("nồi trên không dầu này dung tích lớn") == ["nồi chiên không dầu"]
     assert keys("là kem trúng nắng ăn sức") == ["kem chống nắng"]
     assert keys("hôm nay trời nắng quá") == []
+
+
+def test_million_prices():
+    assert parse_price("chỉ còn 1 triệu 290.000 đồng") == 1290000
+    assert parse_price("giá 1 triệu 2 thôi") == 1200000
+    assert parse_price("1tr290 nha") == 1290000
+    assert parse_price("2,5 triệu") == 2500000

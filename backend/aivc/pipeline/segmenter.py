@@ -24,7 +24,7 @@ from .text import (
     tokens,
 )
 
-W_SPEECH, W_OCR, W_SEM, W_VIS, W_OBJ = 3.0, 1.8, 0.8, 1.0, 0.4
+W_SPEECH, W_OCR, W_SEM, W_VIS, W_OBJ, W_GONE = 3.0, 1.8, 0.8, 1.0, 0.4, 1.2
 NONE_BASE, CHAT, SELL = 0.9, 1.0, 0.7
 SWITCH, SWITCH_SOFT = 3.5, 1.5
 TAU_FWD, TAU_BACK = 25.0, 6.0
@@ -328,6 +328,11 @@ class Segmenter:
             e[:, j] = W_SPEECH * (1 - np.exp(-acc))
             for i, w in self.ocr.get(c.key, {}).items():
                 e[i, j] += W_OCR * w
+            spoken = [i for i, w in own.items() if w >= 0.85]
+            shown = self.ocr.get(c.key, {})
+            if len(spoken) >= 3 and sum(i in shown for i in spoken) >= 0.7 * len(spoken):
+                # Sản phẩm này luôn có banner khi được giới thiệu, nên banner biến mất nghĩa là đã nói xong.
+                e[[i for i in range(n) if i not in shown], j] -= W_GONE
             labels = [x for x in c.coco if self.presence.get(x, 0) < 0.5]
             if labels:
                 e[:, j] += W_OBJ * np.array([any(x in u["objects"] for x in labels) for u in self.u])

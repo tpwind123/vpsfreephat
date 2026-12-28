@@ -102,3 +102,14 @@ def test_safe_filename_windows():
     assert safe_filename('Kem: "chống/nắng" <50%>?') == "Kem chống nắng 50%"
     assert safe_filename("CON") == "_CON" and safe_filename("...") == "clip"
     assert not safe_filename("tên dài " * 40).endswith((" ", "."))
+
+
+def test_title_never_states_an_uncertain_price():
+    from aivc.pipeline.stages.autocut import make_title
+
+    two = [{"text": "Ngoài cửa hàng 500.000, hôm nay em bán 389.000 đồng."}, {"text": "Thấm nhanh và rất thoáng nhẹ."}]
+    assert make_title("Kem", two, [389000]) == "Kem – giá 389.000đ"
+    assert "000" not in make_title("Kem", two, [])
+    one = [{"text": "Giá chỉ 99.000 đồng."}]
+    assert make_title("Áo", one, []) == "Áo – giá 99.000đ"
+    assert make_title("Áo", one, [120000]) == "Áo"  # nghe và thấy khác nhau thì không ghi giá

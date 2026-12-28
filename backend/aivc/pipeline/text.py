@@ -70,13 +70,18 @@ HOOK = _cue(
     "duy nhất|lần đầu|hot|xả kho|sốc|độc quyền|nhất định phải|không thể thiếu"
 )
 CHATTER = _cue(
-    "xin chào|chào cả nhà|chào mọi người|chào các|cảm ơn|thả tim|chia sẻ live|chia sẻ livestream|bấm theo dõi|nhấn theo dõi|"
+    "xin chào|chào cả nhà|chào mọi người|chào các|em chào|mình chào|chào chị|chào anh|chào bạn|cảm ơn|đã theo dõi|mới vào|"
+    "thả tim|chia sẻ live|chia sẻ livestream|bấm theo dõi|nhấn theo dõi|"
     "follow|vào xem live|xem live|tương tác|chờ em|đợi em|mic|âm thanh ổn|có nghe|nghe rõ|tạm biệt|hẹn gặp|chúc cả nhà|"
     "ăn cơm chưa|đang xem ở đâu"
 )
 NEGATIVE = _cue("chờ em xíu|chờ xíu|đợi xíu|lỗi mạng|mất mạng|lag|rớt mạng|em quên|nhầm|xin lỗi")
+_UNIT = r"(?:k|đ|₫|vnđ|vnd|đồng|nghìn|ngàn|cành)(?!\w)"
 PRICE = re.compile(
-    r"(?<![\w.])(?:\d{1,3}(?:[.,]\d{3})+|\d{2,3})\s*(?:k|đ|₫|vnđ|vnd|đồng|nghìn|ngàn|cành)(?!\w)|(?<![\w.])\d{1,3}(?:[.,]\d{3})+(?![\w])",
+    r"(?<![\w.])(?:"
+    rf"\d{{1,3}}(?:[.,]\d)?\s*(?:triệu|tr|củ)(?![^\W\d])(?:\s*\d{{1,3}}(?:[.,]\d{{3}})?(?![\w%])(?:\s*{_UNIT})?)?"
+    rf"|(?:\d{{1,3}}(?:[.,]\d{{3}})+|\d{{2,3}})\s*{_UNIT}"
+    r"|\d{1,3}(?:[.,]\d{3})+(?!\w))",
     re.I,
 )
 CONNECTOR = {"và", "thì", "nhưng", "mà", "nên", "rồi", "cho", "vì", "là", "của", "với", "hoặc", "hay", "đó", "nó"}
@@ -212,12 +217,33 @@ class Matcher:
         return hits
 
 
-def parse_price(s: str) -> int | None:
-    m = PRICE.search(s)
-    if not m:
-        return None
-    raw = m.group(0).lower()
-    num = int(re.sub(r"\D", "", raw))
-    if not re.search(r"\d[.,]\d{3}", raw):
-        num *= 1000
+def price_value(raw: str) -> int | None:
+    raw = raw.lower().strip()
+    million = re.match(r"(\d{1,3})(?:[.,](\d))?\s*(?:triệu|tr|củ)\s*(.*)", raw)
+    if million:
+        whole, tenth, rest = million.groups()
+        num = int(whole) * 1_000_000 + int(tenth or 0) * 100_000
+        digits = re.match(r"\d{1,3}(?:[.,]\d{3})?", rest)
+        if digits:
+            d = digits.group(0)
+            if re.search(r"[.,]", d):
+                num += int(re.sub(r"\D", "", d))  # 1 triệu 290.000
+            else:
+                num += int(d) * (100_000 if len(d) == 1 else 1000)  # 1 triệu 2; 1 triệu 290
+    else:
+        num = int(re.sub(r"\D", "", raw))
+        if not re.search(r"\d[.,]\d{3}", raw):
+            num *= 1000
     return num if 1000 <= num <= 500_000_000 else None
+
+
+def prices(s: str) -> list[int]:
+    return [v for m in PRICE.finditer(s) if (v := price_value(m.group(0))) is not None]
+
+
+def parse_price(s: str) -> int | None:
+    return next(iter(prices(s)), None)
+
+
+def format_price(v: int) -> str:
+    return f"{v:,}đ".replace(",", ".")

@@ -1,0 +1,42 @@
+@import "tailwindcss";
+
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 400; src: url("./assets/BeVietnamPro-Regular.ttf"); }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 500; src: url("./assets/BeVietnamPro-Medium.ttf"); }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 600; src: url("./assets/BeVietnamPro-SemiBold.ttf"); }
+@font-face { font-family: "Be Vietnam Pro"; font-weight: 700; src: url("./assets/BeVietnamPro-Bold.ttf"); }
+
+:root,
+[data-theme="dark"] {
+  --bg: #101216; --panel: #181b21; --raised: #21252d; --line: #2c313b;
+  --ink: #eceef2; --muted: #9aa3b2; --accent: #ff7a45; --accent-ink: #1c0d05; --accent-soft: #3a2318;
+  --ok: #4cc38a; --warn: #f0b849; --bad: #f2666b; --info: #6cb2f7;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --bg: #f3f4f6; --panel: #ffffff; --raised: #eceef2; --line: #d8dce3;
+  --ink: #1a1d23; --muted: #5c6574; --accent: #c9480f; --accent-ink: #ffffff; --accent-soft: #fbe6db;
+  --ok: #17794c; --warn: #8f5f00; --bad: #c02f36; --info: #1f6bb8;
+  color-scheme: light;
+}
+
+@theme inline {
+  --font-sans: "Be Vietnam Pro", "Segoe UI", sans-serif;
+  --color-bg: var(--bg); --color-panel: var(--panel); --color-raised: var(--raised); --color-line: var(--line);
+  --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-accent: var(--accent); --color-accent-ink: var(--accent-ink); --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok); --color-warn: var(--warn); --color-bad: var(--bad); --color-info: var(--info);
+}
+
+html, body, #root { height: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+button:not(:disabled), select, summary, [role="button"] { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: var(--accent); color: var(--accent-ink); }
+* { scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+@layer components {
+  .field { @apply w-full rounded-md border border-line bg-bg px-3 py-1.5 text-ink placeholder:text-muted disabled:opacity-50; }
+  .card { @apply rounded-lg border border-line bg-panel; }
+  .label { @apply mb-1 block text-[13px] font-medium text-muted; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }

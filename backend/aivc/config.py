@@ -28,10 +28,10 @@ def default_home() -> Path:
 class SubtitleStyle(BaseModel):
     enabled: bool = True
     font: str = "Be Vietnam Pro"
-    size: int = Field(64, ge=20, le=160, description="Cỡ chữ tính theo khung cao 1920")
+    size: int = Field(88, ge=20, le=160, description="Cỡ chữ tính theo khung cao 1920")
     color: str = Field("#FFFFFF", pattern=r"^#[0-9A-Fa-f]{6}$")
     outline_color: str = Field("#000000", pattern=r"^#[0-9A-Fa-f]{6}$")
-    outline: float = Field(4, ge=0, le=12)
+    outline: float = Field(5, ge=0, le=12)
     margin_v: int = Field(420, ge=0, le=1600, description="Cách đáy, theo khung cao 1920")
     uppercase: bool = False
 

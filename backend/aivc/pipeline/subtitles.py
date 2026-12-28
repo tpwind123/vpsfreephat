@@ -7,10 +7,10 @@ from ..config import SubtitleStyle
 
 def max_chars(style: SubtitleStyle, landscape: bool = False) -> int:
     width = 1500 if landscape else 920
-    return max(12, int(width / (style.size * (0.66 if style.uppercase else 0.56))))
+    return max(12, int(width / (style.size * (0.44 if style.uppercase else 0.36))))
 
 
-def build_cues(words: list[list], start: float, end: float, line_chars: int = 26, lines: int = 2) -> list[dict]:
+def build_cues(words: list[list], start: float, end: float, line_chars: int = 28, lines: int = 2) -> list[dict]:
     """words: [start, end, text, prob]. Trả về cue tính từ đầu clip, không chồng nhau."""
     ws = [w for w in words if start - 0.02 <= (w[0] + w[1]) / 2 <= end + 0.02]
     limit = line_chars * lines

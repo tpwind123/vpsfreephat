@@ -10,7 +10,7 @@ from ... import db
 from ...models import Clip, Product
 from ...util import new_id
 from ..base import ProjectCtx, Stage
-from ..text import BENEFIT, PRICE, fold
+from ..text import BENEFIT, PRICE, fold, format_price, prices
 
 
 def cut_points(words: list[list], a: int, b: int, duration: float) -> tuple[float, float]:
@@ -28,11 +28,22 @@ def overlap(a: tuple[float, float], b: tuple[float, float]) -> float:
     return max(0.0, inter) / max(0.01, min(a[1] - a[0], b[1] - b[0]))
 
 
-def make_title(product: str, sents: list[dict]) -> str:
-    text = " ".join(s["text"] for s in sents)
-    if m := PRICE.search(text):
-        return f"{product} – giá {m.group(0).strip()}"
-    best = max(sents, key=lambda s: len(BENEFIT.findall(s["text"])) - abs(len(s["text"]) - 45) / 60)
+def sale_price(sents: list[dict], shown: list[int]) -> int | None:
+    """Chỉ nêu giá khi chắc chắn. Câu "ngoài hàng 500 nghìn, hôm nay 389 nghìn" có hai giá:
+    lấy giá trùng với chữ trên màn hình, không có thì bỏ qua thay vì đoán sai."""
+    said = list(dict.fromkeys(v for s in sents for v in prices(s["text"])))
+    agreed = [v for v in dict.fromkeys(shown) if v in said]
+    if len(agreed) == 1:
+        return agreed[0]
+    return said[0] if len(said) == 1 and not shown else None
+
+
+def make_title(product: str, sents: list[dict], shown: list[int]) -> str:
+    if v := sale_price(sents, shown):
+        return f"{product} – giá {format_price(v)}"
+    best = max(sents, key=lambda s: len(BENEFIT.findall(s["text"])) - abs(len(s["text"]) - 45) / 60 - 3 * bool(PRICE.search(s["text"])))
+    if PRICE.search(best["text"]):
+        return product
     t = best["text"].strip(" .,!?")
     if len(t) > 60:
         t = t[:60].rsplit(" ", 1)[0] + "…"
@@ -42,6 +53,7 @@ def make_title(product: str, sents: list[dict]) -> str:
 def run(ctx: ProjectCtx, report):
     tr = ctx.load("transcribe")
     words, sents = tr["words"], tr["sentences"]
+    priced = [(t["times"], prices(t["text"])) for t in ctx.load("tracking")["texts"] if PRICE.search(t["text"])]
     by_product: dict[str, list[dict]] = defaultdict(list)
     for w in ctx.load("score")["windows"]:
         by_product[w["product"]].append(w)
@@ -68,9 +80,10 @@ def run(ctx: ProjectCtx, report):
                     continue
                 chosen.append(span)
                 part = sents[w["first"] : w["last"] + 1]
+                shown = [v for times, vs in priced if any(span[0] <= t <= span[1] for t in times) for v in vs]
                 s.add(
                     Clip(
-                        id=new_id("clip"), project_id=pid, product_id=prod, title=make_title(p.name, part),
+                        id=new_id("clip"), project_id=pid, product_id=prod, title=make_title(p.name, part, shown),
                         tags=[fold(p.name).replace(" ", "")], start=span[0], end=span[1], score=w["score"],
                         score_parts=w["parts"], needs_review=w["review"] or p.status == "needs_review",
                         text=" ".join(x["text"] for x in part),
@@ -81,4 +94,4 @@ def run(ctx: ProjectCtx, report):
     return {"clips": n, "kept": len(kept)}
 
 
-STAGE = Stage("autocut", "Tự cắt clip", run, deps=("score",), weight=0.5, params=lambda c: c.analysis.clips_per_product)
+STAGE = Stage("autocut", "Tự cắt clip", run, deps=("score", "tracking"), weight=0.5, version=2, params=lambda c: c.analysis.clips_per_product)
