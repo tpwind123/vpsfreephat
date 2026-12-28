@@ -26,8 +26,8 @@ export function eta(startedAt: string | null, progress: number, now = Date.now()
   const used = (now - Date.parse(startedAt)) / 1000;
   return used < 15 ? "" : `còn khoảng ${length((used * (1 - progress)) / progress)}`;
 }
-const PALETTE = ["#ff8f5e", "#5bb8f5", "#63c98f", "#e6b450", "#c08cf0", "#f07ba8", "#4fc4c0", "#a3b84a", "#8d9bf5", "#d99a6c"];
-export const productColor = (i: number) => (i < 0 ? "#7b8494" : PALETTE[i % PALETTE.length]);
+/** Màu theo thứ tự sản phẩm; quá 8 sản phẩm thì dùng xám (mỗi sản phẩm luôn có nhãn tên đi kèm). */
+export const productColor = (i: number) => (i < 0 || i > 7 ? "var(--p0)" : `var(--p${i + 1})`);
 export function parseClock(s: string): number | null {
   const parts = s.trim().replace(",", ".").split(":");
   if (!parts.length || parts.length > 3 || parts.some((p) => !/^\d+(\.\d+)?$/.test(p))) return null;

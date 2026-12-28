@@ -6,8 +6,13 @@ interface Toast { id: number; kind: "ok" | "bad" | "info"; text: string; hint?: 
 interface UI {
   projectId: string | null;
   setProject: (id: string | null) => void;
+  dropped: string[];
+  setDropped: (files: string[]) => void;
 }
-export const useUI = create<UI>()(persist((set) => ({ projectId: null, setProject: (projectId) => set({ projectId }) }), { name: "aivc-ui" }));
+export const useUI = create<UI>()(persist(
+  (set) => ({ projectId: null, setProject: (projectId) => set({ projectId }), dropped: [], setDropped: (dropped) => set({ dropped }) }),
+  { name: "aivc-ui", partialize: (s) => ({ projectId: s.projectId }) },
+));
 
 interface Toasts { items: Toast[]; push: (t: Omit<Toast, "id">) => void; close: (id: number) => void }
 let seq = 0;
