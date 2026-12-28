@@ -52,4 +52,16 @@ docs/TEST_REPORT.md      báo cáo kiểm thử
 | 5 | Tauri + PyInstaller + installer | Bộ cài chạy trên Windows, đi hết luồng, mở lại còn dự án |
 | 6 | Nghiệm thu, đo hiệu năng video dài, báo cáo | `docs/TEST_REPORT.md`, ghi rõ giới hạn |
 
-@@TRANGTHAI@@
+## 5. Trạng thái (2026-12-28)
+
+| GĐ | Trạng thái | Bằng chứng |
+|---|---|---|
+| 0 | Xong | Mục 1 và 2 |
+| 1 | Xong | `backend/tests/test_jobs.py`, `test_models_storage.py`, `test_api.py` |
+| 2 | Xong | Đủ 4/4 sản phẩm trên bốn video dựng sẵn, sau khi sửa hai lỗi do video đối chứng lộ ra |
+| 3 | Xong | `test_render_pipeline.py`, nghiệm thu mục 7–11 |
+| 4 | Xong | `desktop/e2e/golden.cjs` |
+| 5 | Xong | Job `ui` của workflow Windows: cài, chạy hết luồng, gỡ |
+| 6 | **Còn một phần** | Đã có báo cáo; đang đo video dài. Còn thiếu: livestream thật, máy có GPU |
+
+Chi tiết và giới hạn: [docs/TEST_REPORT.md](docs/TEST_REPORT.md).

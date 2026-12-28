@@ -54,11 +54,19 @@ Sản phẩm AI chưa chắc được gắn nhãn *Cần kiểm tra*: 1/3 món t
 
 `scripts/windows_ui_test.ps1` chạy file cài đặt, mở app, điều khiển cửa sổ WebView2 thật như người dùng:
 
-@@UI@@
+1. Mở app, tự nối với backend đi kèm; FFmpeg của máy bị gỡ khỏi PATH để chắc chắn app dùng bản của mình.
+2. Hỏi xác nhận kèm dung lượng rồi mới tải model (463,7 MB), cài xong qua giao diện.
+3. Nhập video D, phân tích, tìm đủ 4 sản phẩm.
+4. Xem clip, duyệt bằng phím `A`, cắt theo từ, sửa phụ đề, đổi khung hình, dựng bản xem trước 540×960.
+5. Xuất hàng loạt 2 clip và phát lại file đã xuất.
+6. Sao lưu, kiểm tra toàn vẹn. Không có lỗi JavaScript nào trong cả buổi.
+7. Tắt app đột ngột: backend tự tắt. Gỡ cài đặt: sạch file chương trình, giữ nguyên dữ liệu người dùng.
+
+Đạt 14/14 bước giao diện và cả ba mục ở bước 7. Bộ cài nặng 170 MB.
 
 ## Video dài
 
-@@LONG@@
+Đang đo với video 2 giờ 29 phút, chưa có kết quả cuối. RAM cao nhất tính đến bước nhận giọng nói: 0,39 GB.
 
 ## Test tự động
 
@@ -75,7 +83,7 @@ Có test riêng cho: retry, hủy, tạm dừng, tiếp tục, hạ cấu hình 
 - Phụ đề trong trình chỉnh sửa xuống dòng khác với file xuất.
 - Tiêu đề clip ghi sai giá khi người bán đọc nhiều mức giá. Giờ chỉ ghi giá khi chắc chắn.
 - Đường dẫn dữ liệu có dấu `%` làm hỏng bước nâng cấp cơ sở dữ liệu.
-- Hai lỗi nhận diện nêu ở trên.
+- Hai lỗi nhận diện nêu ở trên; tên sản phẩm nghe nhầm ("Áo thung") được dùng làm tên chính thức.
 
 ## Giới hạn hiện tại
 
