@@ -25,3 +25,4 @@ jobs:
           PYTHONUTF8=1 python scripts/make_test_video.py --voice "$RUNNER_TEMP/tts/vi_VN-vais1000-medium.onnx" --face scripts/data/chan_dung_nasa.jpg --out tai-ve/live2.mp4
       - shell: pwsh
         run: ./scripts/windows_ui_test.ps1 -Setup (Get-ChildItem tai-ve/*setup.exe)[0].FullName -Video (Resolve-Path tai-ve/live2.mp4)
+# lượt 2

@@ -22,11 +22,14 @@ function Stop-App {
   Start-Sleep 6
 }
 $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = $cdpArgs
-$key = 'HKCU:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments'
+function Set-Policy([string]$root) {
+  $key = "${root}:\Software\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
+  New-Item $key -Force | Out-Null; Set-ItemProperty $key $exe.Name $cdpArgs
+}
 $ways = [ordered]@{
   'biến môi trường' = { Start-Process $exe.FullName }
-  'không có quyền quản trị' = { runas /trustlevel:0x20000 "`"$($exe.FullName)`"" }
-  'chính sách HKCU' = { New-Item $key -Force | Out-Null; Set-ItemProperty $key $exe.Name $cdpArgs; Start-Process $exe.FullName }
+  'chính sách cấp máy' = { Set-Policy HKLM; Start-Process $exe.FullName }
+  'thư mục dữ liệu riêng' = { $env:WEBVIEW2_USER_DATA_FOLDER = "$env:TEMP\wv2-thu"; Start-Process $exe.FullName }
 }
 $ready = $false
 foreach ($w in $ways.GetEnumerator()) {
@@ -34,7 +37,8 @@ foreach ($w in $ways.GetEnumerator()) {
   $ready = Wait-Port 20
   Write-Output "Mở app bằng [$($w.Key)]: cổng điều khiển $(if ($ready) { 'đã mở' } else { 'KHÔNG mở' })"
   if ($ready) { break }
-  Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe' OR Name='$($exe.Name)' OR Name='aivc-backend.exe'" | ForEach-Object { $c = "$($_.CommandLine)"; "  $($_.Name): $($c.Substring(0, [Math]::Min(420, $c.Length)))" }
+  Get-CimInstance Win32_Process -Filter "Name='msedgewebview2.exe'" | Where-Object { $_.CommandLine -notmatch '--type=' } | ForEach-Object { "  $($_.CommandLine)" }
+  Get-NetTCPConnection -State Listen | Where-Object { $_.LocalPort -in $port, 9223 -or (Get-Process -Id $_.OwningProcess).Name -match 'webview|aivc' } | ForEach-Object { "  nghe $($_.LocalAddress):$($_.LocalPort) $((Get-Process -Id $_.OwningProcess).Name)" }
   Stop-App
 }
 

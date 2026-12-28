@@ -21,8 +21,9 @@ Mục tiêu trải nghiệm: mở phần mềm → đưa vào livestream 2–3 t
 | OCR | PP-OCRv5 det + **bản rec tinh chỉnh tiếng Việt** (ONNX, Apache-2.0) | Đo thực tế: PP-OCR gốc (v5 latin, v6) thiếu ~90 chữ có dấu, đọc "chống nắng" thành "chng nng". Bản Việt: CER 0,2 % trên bộ chữ in dựng sẵn |
 | ASR | faster-whisper, chia khối ~5 phút, checkpoint mỗi khối | Không nạp cả audio 3 giờ; tiếp tục được giữa chừng |
 | Embedding | SigLIP2 (ONNX int8, tùy chọn, đa ngữ) + fallback histogram | Hiểu tên sản phẩm tiếng Việt; không bắt buộc |
-| Phân đoạn sản phẩm | HMM/Viterbi trên bằng chứng đa phương thức | Có tính nhất quán thời gian và độ tin cậy giải thích được |
+| Phân đoạn sản phẩm | HMM/Viterbi trên lời nói + OCR + vật thể + hình ảnh + chuyển cảnh | Có tính nhất quán thời gian và độ tin cậy giải thích được |
 | Tác vụ nền | Mỗi job là **một tiến trình con** | Hết RAM/crash driver không kéo sập app; hủy là hủy thật; trả RAM/VRAM ngay |
+| Thứ tự bước | **OCR chạy trước** nhận giọng nói (đề bài xếp ngược lại) | Chữ trên banner ("Anessa", "Lock&Lock") làm gợi ý từ vựng cho Whisper: WER trên video thử giảm từ 18,2 % xuống 15,3 % |
 | Sidecar | PyInstaller **onedir** đặt trong resources | onefile phải giải nén lại mỗi lần chạy, và mỗi job là một lần chạy |
 | Bảo mật | 127.0.0.1, cổng ngẫu nhiên, token mỗi phiên, kiểm tra Host/Origin | Trang web hay máy khác không gọi được backend |
 
@@ -51,4 +52,4 @@ docs/TEST_REPORT.md      báo cáo kiểm thử
 | 5 | Tauri + PyInstaller + installer | Bộ cài chạy trên Windows, đi hết luồng, mở lại còn dự án |
 | 6 | Nghiệm thu, đo hiệu năng video dài, báo cáo | `docs/TEST_REPORT.md`, ghi rõ giới hạn |
 
-Trạng thái từng giai đoạn được cập nhật ở cuối tệp này.
+@@TRANGTHAI@@
